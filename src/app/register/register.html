@@ -1,0 +1,222 @@
+<section class="register-bg">
+    <div class="login-logo">
+        <a><img src="images/logo2.png" class="img-fluid"></a>
+    </div>
+
+    <div class="container-fluid">
+        <div class="register-box">
+            <div class="row">
+                <!-- Left side info -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="campuz">
+                        <div class="campuz-head">
+                            <img src="images/register-blue.jpg" class="img-fluid">
+                            <div class="overlay-blue">
+                                <img src="images/logowhite.png" class="img-fluid">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- Right side form -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="campuz-box">
+                        <h1>Welcome to AI Campuz</h1>
+                        <h2>Let’s Start Your Registration</h2>
+                        <div class="note">
+                            <h2>Please Note:</h2>
+                            <ul>
+                                <li>Highest Qualification Certificate: png/jpg format, less than 5MB</li>
+                                <li>Identity Proof Document: png/jpg format, less than 5MB</li>
+                                <li>Candidate Passport Size Photo: png/jpg format, less than 5MB</li>
+                                <li>Candidate Signature: png/jpg format, less than 5MB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= HIDDEN FILE INPUTS ================= -->
+            <input type="file" hidden #qualificationFileInput accept=".png,.jpg,.jpeg"
+                (change)="onQualificationSelect($event)">
+            <input type="file" hidden #idProofFileInput accept=".png,.jpg,.jpeg" (change)="onIdProofSelect($event)">
+            <input type="file" hidden #passportPhotoFileInput accept=".png,.jpg,.jpeg"
+                (change)="onPassportPhotoSelect($event)">
+            <input type="file" hidden #signatureFileInput accept=".png,.jpg,.jpeg" (change)="onSignatureSelect($event)">
+            <!-- ======================================================= -->
+
+            <!-- ================== FORM ================== -->
+            <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)">
+                <!-------------Enter-your-Personal-Details---------------->
+                <div class="row bodrY">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="form-one">
+                            <h3>Enter your Personal Details</h3>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group">
+                                        <input type="text" #nameInput class="form-control value-box" placeholder=""
+                                            [(ngModel)]="Name" name="Name" #nameModel="ngModel" required maxlength="50"
+                                            pattern="^[A-Za-z ]+$" (keypress)="allowOnlyLetters($event)"
+                                            (keydown)="blockStartingSpace($event, Name)"
+                                            (input)="Name = sanitizeName(Name)" />
+                                        <label class="floating-label">Full Name</label>
+
+                                        <span class="error-text"
+                                            *ngIf="nameModel.touched && nameModel.errors?.['required']">
+                                            Full Name is required
+                                        </span>
+
+                                        <span class="error-text"
+                                            *ngIf="nameModel.touched && nameModel.errors?.['pattern']">
+                                            Only alphabets are allowed
+                                        </span>
+
+                                        <span class="error-text"
+                                            *ngIf="nameModel.touched && nameModel.errors?.['maxlength']">
+                                            Maximum 15 characters allowed
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <input type="email" class="form-control value-box" maxlength="50"
+                                            (keydown)="blockStartingSpace($event, Email)" placeholder=""
+                                            [(ngModel)]="Email" name="Email" #emailModel="ngModel" required
+                                            pattern="^[a-zA-Z][a-zA-Z0-9._%+-]*@[a-zA-Z.-]+\.[a-zA-Z]{2,}$"
+                                            (input)="Email = trimStartingSpace(Email)" #emailInput />
+                                        <label class="floating-label">Manager's Email ID</label>
+
+                                        <span class="error-text"
+                                            *ngIf="(emailModel.invalid && emailModel.touched) || (registerForm.submitted && emailModel.invalid)">
+                                            <span *ngIf="emailModel.errors?.['required']">Email is required</span>
+                                            <span *ngIf="emailModel.errors?.['pattern']">Enter a valid email
+                                                address</span>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control value-box" placeholder=""
+                                            [(ngModel)]="EmployeeCode" name="EmployeeCode" #employeeCodeModel="ngModel"
+                                            required maxlength="50" (keydown)="blockStartingSpace($event, EmployeeCode)"
+                                            (input)="EmployeeCode = trimStartingSpace(EmployeeCode)"
+                                            #employeecodeInput />
+
+                                        <label class="floating-label">Employee Code</label>
+
+                                        <span class="error-text"
+                                            *ngIf="(employeeCodeModel.invalid && employeeCodeModel.touched) || (registerForm.submitted && employeeCodeModel.invalid)">
+                                            Employee Code is required
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <select class="form-control login-input" [(ngModel)]="Department"
+                                            name="Department" #departmentModel="ngModel" #departmentInput required>
+                                            <option value="" disabled selected>Select</option>
+                                            <option>KYC</option>
+                                            <option>Banking</option>
+                                        </select>
+                                        <label class="floating-label">Department</label>
+
+                                        <span class="error-text"
+                                            *ngIf="(departmentModel.invalid && departmentModel.touched) || (registerForm.submitted && !Department)">
+                                            This field is required
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Designation -->
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control value-box" maxlength="50" placeholder=""
+                                            [(ngModel)]="Designation" name="Designation" #designationModel="ngModel"
+                                            required (keydown)="blockStartingSpace($event, Designation)"
+                                            (input)="Designation = trimStartingSpace(Designation)" #designationInput />
+
+                                        <label class="floating-label">Designation</label>
+
+                                        <span class="error-text"
+                                            *ngIf="(designationModel.invalid && designationModel.touched) || (registerForm.submitted && designationModel.invalid)">
+                                            Designation is required
+                                        </span>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-------------Address---------------->
+                    <div class="col-lg-6 col-md-6">
+                        <div class="form-one">
+                            <h3>Live Photo Capture</h3>
+
+
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control value-box"
+                                            [value]="livePhoto?.name || ''" placeholder="" readonly>
+                                        <label class="floating-label">Live Photo Capture</label>
+                                        <span class="error-text" *ngIf="livePhotoError && registerForm.submitted">
+                                            Live Photo is required
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <div class="form-group">
+                                        <div class="form-group mb-3">
+                                            <button type="button" class="login-button-send" (click)="startCamera()">
+                                                Open Camera
+
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12" *ngIf="cameraOpen && !isCaptured">
+                                    <video #video autoplay playsinline muted
+                                        style="width:320px;height:240px;border:1px solid #ccc;"></video>
+                                    <br>
+                                    <button type="button" class="login-button-send mb-2" (click)="capturePhoto()"
+                                        [disabled]="!cameraReady">
+                                        Capture Photo
+                                    </button>
+                                </div>
+
+                                <div class="col-lg-12" *ngIf="isCaptured && capturedPhotoUrl" style="margin-top:15px;">
+                                    <img [src]="capturedPhotoUrl" alt="Captured Photo"
+                                        style="width:320px; border-radius:8px; border:1px solid #ccc;">
+                                </div>
+
+                                <canvas #canvas hidden></canvas>
+                            </div>
+                            <div class="row pb-0">
+                                <div class="col-lg-12 col-md-12">
+                                    <button class="register-button-submit mrtop-50" type="submit"
+                                        [disabled]="isSubmitting">
+                                        {{ isSubmitting ? 'Submitting...' : 'Submit and Register' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="Know-mores">
+        <a>Know more about Us</a>
+        <a>Eligibility Criteria</a>
+        <a>Contact Us</a>
+    </div>
+</section>

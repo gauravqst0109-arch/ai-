@@ -1,0 +1,203 @@
+<header class="header-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="school">
+                    <div class="header-logowhite">
+                        <a><img src="images/logowhite.png" class="img-fluid"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-8 col-sm-12">
+                <div class="profile">
+                    <button class="border">Download Certificate</button>
+                    <button class="text-color" [class.disabled-btn]="!canAccessExam"
+                        (click)="onRegisterForExamClick()">Register for Exam</button>
+                    <button class="blue">Self Assessment Report</button>
+
+                    <div class="profile-menu">
+                        <a class="profile-box">
+                            <h2><b><img src="images/pic.png" class="img-fluid"></b>{{ username }}</h2>
+                        </a>
+                        <div class="openmenu">
+                            <!-- <span>
+                                <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+                            </span> -->
+                            <span>
+                                <h2><b><img src="images/logout.png" class="img-fluid"></b>Log Out</h2>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+<div class="main">
+    <header class="header-tops">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="school">
+                        <button class="btn-arrow" (click)="backToChapters()">
+                            <!-- <i class="bi bi-arrow-left"></i> -->
+                            <img src="/images/leftarrow.png" class="img-fluid" />
+                        </button>
+                        <!-- <div class="header-logo" (click)="router.navigate(['/'])">
+                            <a><img src="images/logo.png" class="img-fluid"></a>
+                        </div> -->
+                        <div class="header-text">
+                            <h1>IIBF BC Training - Basic Course</h1>
+                            <span class="date-times">{{ currentDateTime | date: 'MMMM d, y | h:mm:ss a' }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="col-lg-8 col-md-8 col-sm-12">
+                    <div class="profile">
+                        <button disabled class="border ">Download Certificate</button>
+                        <button class="text-color">Register for Exam</button>
+
+                        <div class="profile-menu">
+                            <a class="profile-box">
+                                <h2>
+                                    <b><img src="images/pic.png" class="img-fluid"></b>
+                                    {{ username }}
+                                </h2>
+                            </a>
+                            <div class="openmenu">
+                                <span>
+                                    <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+                                </span>
+                                <span>
+                                    <h2 (click)="router.navigate(['/'])"><b><img src="images/logout.png"
+                                                class="img-fluid"></b>Log Out</h2>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </header>
+    <section class="show-me-chapter">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="chapter-box">
+                        <h2>Self Assessment Report </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="course-card">
+                        <div class="row align-set">
+                            <div class="col-lg-6">
+                                <div class="chapter-list">
+                                    <h2>Chapters List</h2>
+                                    <div class="row">
+                                        <div class="col-lg-4" *ngFor="let ch of chapters">
+                                            <div class="result-cardss"
+                                                [ngClass]="{'light-red-bg': ch.result === 'Disqualified'}">
+                                                <h3>{{ ch.id }}: {{ ch.title }}</h3>
+                                                <div class="status"
+                                                    [ngClass]="{'green-text': ch.result === 'Qualified','red-text': ch.result === 'Disqualified'}">
+                                                    {{ ch.result }}
+                                                </div>
+                                                <div class="mark-btn">
+
+
+                                                    <p class="marks" *ngIf="ch.attempted">
+                                                        Marks Obtained:
+                                                        <strong>{{ ch.score }}/{{ ch.totalQuestions }}</strong>
+                                                    </p>
+                                                    <button class="" *ngIf="ch.result === 'Disqualified'"
+                                                        (click)="retryChapter(ch.id)">Retry
+                                                    </button>
+                                                </div>
+                                                <p class="marks" *ngIf="!ch.attempted">
+                                                    <strong>Not Attempted</strong>
+                                                </p>
+                                                <!-- <button class="" *ngIf="ch.result === 'Disqualified'"
+                                                    (click)="retryChapter(ch.id)">Retry
+                                                </button> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="bc-traning-right">
+                                    <div class="cards">
+                                        <img src="images/rbi2.png" class="img-fluid" />
+
+                                        <div class="card-content">
+                                            <h3>IIBF BC Training</h3>
+                                            <h4>Course Type - Basic Course</h4>
+                                            <p>After finishing this lecture, you will learn about<br /> friction,
+                                                Newton’s laws of motion, and how they<br /> apply to real-life
+                                                situations.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="final-result">
+                                        <p *ngIf="finalResult === 'Qualified'">
+                                            Congratulations. You have successfully qualified the BC/BF Training
+                                            Program.<br>
+                                            You are now eligible to register for the IIBF BC/BF Online Examination.
+                                        </p>
+                                        <p *ngIf="finalResult === 'Not eligible'">
+                                            Thank you for your attempt. To qualify for the BC/BF Training Program, a
+                                            minimum score of 50% is required.
+                                        </p>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="lineside">
+                                                    <p class="result-message"
+                                                        [ngClass]="finalResult === 'Qualified' ? 'green-text' : 'red-text'">
+                                                        <ng-container
+                                                            *ngIf="finalResult === 'Qualified'; else failedMsg">
+                                                            🎉 Bravo! You Passed!
+                                                        </ng-container>
+
+                                                        <ng-template #failedMsg>
+                                                            Don’t worry, you’ll nail it next time!
+                                                        </ng-template>
+                                                    </p>
+                                                    <h2>Final Result:
+                                                        <span
+                                                            [ngClass]="finalResult === 'Qualified' ? 'green-text' : 'red-text'">
+                                                            {{ finalResult }}
+                                                        </span>
+                                                    </h2>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-6">
+
+                                                <div class="finalimage">
+                                                    <img *ngIf="finalResult === 'Qualified'" src="/images/passed.png">
+                                                    <img *ngIf="finalResult === 'Not eligible'"
+                                                        src="/images/failed.png">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Register button -->
+                                        <a class="click-here" (click)="FinalExam()">
+                                            Register for the Examination
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

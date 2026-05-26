@@ -1,0 +1,643 @@
+<header class="header-top">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <div class="school">
+          <div class="header-logowhite">
+            <a><img src="images/logowhite.png" class="img-fluid"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8 col-md-8 col-sm-12">
+        <div class="profile">
+          <button class="border">प्रमाणपत्र डाउनलोड करें</button>
+          <button class="text-color" [class.disabled-btn]="!canAccessExam" (click)="onRegisterForExamClick()">परीक्षा के
+            लिए पंजीकरण करें</button>
+          <button class="blue" (click)="openSelfAssessmentReport()">स्व-मूल्यांकन रिपोर्ट</button>
+
+          <div class="profile-menu">
+            <a class="profile-box">
+              <h2>
+                <b><img src="images/pic.png" class="img-fluid"></b>
+                {{ username }}
+              </h2>
+            </a>
+            <div class="openmenu">
+              <!-- <span>
+                <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+              </span> -->
+              <span>
+                <h2 (click)="router.navigate(['/'])"><b><img src="images/logout.png" class="img-fluid"></b>Log Out</h2>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="main">
+  <header class="header-tops">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-8 col-md-8 col-sm-12">
+          <div class="school">
+            <div class="header-logo">
+              <button class="btn-arrow">
+                <a><img src="images/leftarrow.png" class="img-fluid" (click)="backToChapters()"></a>
+              </button>
+            </div>
+            <div class="header-text">
+              <h1>IIBF बीसी प्रशिक्षण - बुनियादी पाठ्यक्रम</h1>
+              <span class="date-times">{{ currentDateTime | date: 'MMMM d, y | h:mm:ss a' }}</span>
+            </div>
+          </div>
+          <div class="camera-box" *ngIf="isRegistered">
+            <video #camera autoplay muted playsinline></video>
+            <div class="warning" *ngIf="showWarning">
+              ⚠️ उपयोगकर्ता का पता नहीं चला। कृपया बाद में पुनः प्रतीक्षा करें!
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4 col-sm-12">
+          <div class="profiles">
+            <button class="bg-blue300" [class.disabled-btn]="!isRegistered"
+              (click)="isRegistered ? toggleBox() : showRegistrationWarning()">
+              <img src="images/aichat.png" class="img-fluid" />मुझसे पूछें
+            </button>
+
+            <button class="take-self-btn" [class.disabled-btn]="!isRegistered || videoProgress < 100"
+              (click)="canTakeAssessment()">
+              आत्म-मूल्यांकन करें
+            </button>
+          </div>
+        </div>
+        <!-- CAMERA PREVIEW -->
+        <!-- <div class="camera-box">
+          <video #camera autoplay muted playsinline></video>
+          <div class="warning" *ngIf="showWarning">
+            ⚠️ उपयोगकर्ता का पता नहीं चला। कृपया बाद में पुनः प्रतीक्षा करें!
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </header>
+
+  <!-- अध्याय चलाएँ अनुभाग -->
+  <section class="chapter-play-bg" [class.shrink]="isBoxVisible">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-9">
+          <div class="chapter-play-box">
+
+            <!-- ✅ स्थानीय वीडियो प्लेयर -->
+            <video *ngIf="isLocalVideo" #videoPlayer width="100%" height="500" autoplay muted controls
+              controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false"
+              (timeupdate)="onLocalVideoProgress(videoPlayer)" (ended)="onLocalVideoEnd()" [src]="safeVideoUrl">
+              आपका ब्राउज़र इस वीडियो को सपोर्ट नहीं करता।
+            </video>
+
+            <!-- ✅ यूट्यूब वीडियो -->
+            <!-- <iframe *ngIf="!isLocalVideo && safeVideoUrl" width="100%" height="500" [src]="safeVideoUrl" frameborder="0"
+              allow="autoplay; encrypted-media" allowfullscreen></iframe> -->
+
+          </div>
+          <div class="row mt-2">
+            <div class="col-lg-12">
+              <h3 class="blue">सारांश</h3>
+
+              <div class="progress mt-2" *ngIf="chapterId >= 1 && chapterId <= 12">
+                <div class="progress-bar" [style.width.%]="videoProgress" role="progressbar">
+                </div>
+              </div>
+
+            </div>
+
+            <!-- <div class="col-lg-4 text-end">
+              <button class="btn-ask" (click)="toggleBox()">
+                <img src="images/cap.png" class="img-fluid" />
+                प्रश्न पूछें
+              </button>
+            </div> -->
+
+            <div class="col-lg-12">
+              <div class="video-text" [ngSwitch]="chapterId">
+
+                <!-- ========== अध्याय 1 ========== -->
+                <ng-container *ngSwitchCase="1">
+                  <div *ngIf="!selectedSectionId || selectedSectionId === 1">
+                    <h4>अध्याय 1: विषय – भारतीय बैंकिंग की संरचना और बैंकों के प्रकार</h4>
+
+                    <p>
+                      भारतीय बैंकिंग प्रणाली ने पिछले दो शताब्दियों में महत्वपूर्ण परिवर्तन देखे हैं। 1955 से पहले
+                      अधिकांश
+                      वाणिज्यिक बैंक निजी स्वामित्व वाले थे और व्यावसायिक घरानों तथा शाही परिवारों के नियंत्रण में थे।
+                    </p>
+
+                    <p>
+                      1955 में एक महत्वपूर्ण मोड़ आया जब भारतीय स्टेट बैंक की स्थापना की गई। इसके बाद 1969 और 1980 में
+                      प्रमुख
+                      वाणिज्यिक बैंकों का राष्ट्रीयकरण किया गया जिससे ग्रामीण और पिछड़े क्षेत्रों तक बैंकिंग सेवाएँ
+                      पहुँचीं।
+                    </p>
+
+                    <p>
+                      1991–92 में वित्तीय क्षेत्र सुधारों के साथ निजी क्षेत्र के बैंकों को प्रोत्साहन मिला और तकनीकी
+                      उपयोग
+                      में
+                      वृद्धि हुई। इसने आधुनिक बैंकिंग युग की शुरुआत की।
+                    </p>
+
+                    <p>
+                      आज भारतीय बैंकिंग प्रणाली में वाणिज्यिक बैंक, सहकारी बैंक, क्षेत्रीय ग्रामीण बैंक, लघु वित्त बैंक,
+                      भुगतान
+                      बैंक और गैर-बैंकिंग वित्तीय संस्थान शामिल हैं।
+                    </p>
+
+                    <p>
+                      ये सभी संस्थाएँ मिलकर देश की आर्थिक वृद्धि में योगदान देती हैं और वित्तीय समावेशन को प्रोत्साहित
+                      करती
+                      हैं।
+                    </p>
+                  </div>
+                  <!-- Section 2 -->
+                  <div *ngIf="selectedSectionId === 2">
+                    <h4>खंड 2: भारतीय बैंकिंग की संरचना और बैंकों के प्रकार</h4>
+                    <p>1955 में एक महत्वपूर्ण मोड़ आया, जब स्टेट बैंक ऑफ इंडिया की स्थापना हुई।
+                      इसका गठन इंपीरियल बैंक ऑफ इंडिया को सरकारी स्वामित्व वाली संस्था में परिवर्तित करके किया गया था।
+                      इसके बाद प्रमुख वाणिज्यिक बैंकों का राष्ट्रीयकरण हुआ,
+                      पहले 1969 में और बाद में
+                      1980 में।</p>
+                    <p></p>
+                  </div>
+
+                  <!-- Section 3 -->
+                  <div *ngIf="selectedSectionId === 3">
+                    <h4>खंड 2: भारतीय बैंकिंग की संरचना और बैंकों के प्रकार</h4>
+                    <p>1955 में एक महत्वपूर्ण मोड़ आया, जब स्टेट बैंक ऑफ इंडिया की स्थापना हुई।
+                      इसका गठन इंपीरियल बैंक ऑफ इंडिया को सरकारी स्वामित्व वाली संस्था में परिवर्तित करके किया गया था।
+                      इसके बाद प्रमुख वाणिज्यिक बैंकों का राष्ट्रीयकरण हुआ,
+                      पहले 1969 में और बाद में
+                      1980 में।</p>
+                  </div>
+
+                  <!-- Section 4 -->
+                  <div *ngIf="selectedSectionId === 4">
+                    <h4>खंड 4: भारतीय बैंकिंग की संरचना और बैंकों के प्रकार</h4>
+                    <p>1955 में एक महत्वपूर्ण मोड़ आया, जब स्टेट बैंक ऑफ इंडिया की स्थापना हुई।
+                      इसका गठन इंपीरियल बैंक ऑफ इंडिया को सरकारी स्वामित्व वाली संस्था में परिवर्तित करके किया गया था।
+                      इसके बाद प्रमुख वाणिज्यिक बैंकों का राष्ट्रीयकरण हुआ,
+                      पहले 1969 में और बाद में
+                      1980 में।</p>
+                  </div>
+
+                  <!-- Section 5 -->
+                  <div *ngIf="selectedSectionId === 5">
+                    <h4>खंड 5: भारतीय बैंकिंग की संरचना और बैंकों के प्रकार</h4>
+                    <p>1955 में एक महत्वपूर्ण मोड़ आया, जब स्टेट बैंक ऑफ इंडिया की स्थापना हुई।
+                      इसका गठन इंपीरियल बैंक ऑफ इंडिया को सरकारी स्वामित्व वाली संस्था में परिवर्तित करके किया गया था।
+                      इसके बाद प्रमुख वाणिज्यिक बैंकों का राष्ट्रीयकरण हुआ,
+                      पहले 1969 में और बाद में
+                      1980 में।</p>
+                  </div>
+                </ng-container>
+
+                <!-- ========== अध्याय 2 ========== -->
+                <ng-container *ngSwitchCase="2">
+                  <h4>अध्याय 2: विभिन्न जमा योजनाएँ और अन्य सेवाएँ</h4>
+
+                  <p>
+                    बैंक अपने ग्राहकों को विभिन्न प्रकार की सेवाएँ प्रदान करते हैं। जमाराशि स्वीकार करना इसके महत्वपूर्ण
+                    कार्यों में से एक है।
+                  </p>
+
+                  <p>
+                    बैंकों ने अनेक जमा योजनाएँ तैयार की हैं जो प्रत्येक ग्राहक की जरूरत को पूरा करती हैं। अलग-अलग बैंकों
+                    द्वारा पेशकश की जाने वाली जमा योजनाओं के नाम अलग-अलग हो सकते हैं, लेकिन मूलतः जमा (डिपॉजिट) दो
+                    प्रकार की
+                    होती है:
+                  </p>
+
+                  <ul>
+                    <li>• मांग जमा (Demand Deposits)</li>
+                    <li>• सावधि जमा (Term Deposits)</li>
+                  </ul>
+                </ng-container>
+
+                <!-- ========== अध्याय 3 ========== -->
+                <ng-container *ngSwitchCase="3">
+                  <h4>अध्याय 3: केवाईसी (KYC) और खाता खोलने की प्रक्रिया</h4>
+
+                  <p>
+                    वह कोई भी व्यक्ति, जो बैंक में खाता खोलना चाहता है, उसे अपनी पहचान और आवासीय/कार्यालय के पते को
+                    प्रमाणित
+                    करने के लिए कुछ दस्तावेज़ प्रस्तुत करने होंगे। सामान्यतः बैंकिंग शब्दावली में इस प्रक्रिया को “अपने
+                    ग्राहक को जानें” (KYC) कहा जाता है। आरबीआई (RBI) ने उक्त प्रक्रिया के अनुपालन के उद्देश्य से विभिन्न
+                    प्रकार के ग्राहकों के लिए ‘आधिकारिक तौर पर वैध दस्तावेज़’ निर्धारित किए हैं। ये दिशानिर्देश केंद्रीय
+                    बैंकों द्वारा जारी किए गए हैं, क्योंकि यह देखा गया था कि कई भौगोलिक स्थानों में आर्थिक अपराधी ऐसी
+                    अवैध
+                    गतिविधियों में लिप्त थे, जिसमें अवैध तरीक़ों (ब्लड डायमंड, आतंकवाद, मादक पदार्थों की तस्करी,
+                    हथियारों का
+                    अवैध व्यापार, भ्रष्टाचार जबरन वसूली आदि) से निधियों के उद्गम यानी स्रोत को छिपाया गया था; ये
+                    गैर-कानूनी
+                    गतिविधियों से बनाई गई रकम को विभिन्न देशों की बैंकिंग प्रणालियों को और वित्तीय संस्थाओं को अंतरित
+                    करने
+                    के लिए थे जिससे वह रकम वैध गतिविधि से अर्जित धन के रूप में दिखे। बैंकिंग प्रणाली में इस रकम को
+                    घुमाने से
+                    यह गैरकानूनी कमाई साफ़/सफ़ेद (यानी वैध धन) हो गई है।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 4 ========== -->
+                <ng-container *ngSwitchCase="4">
+                  <h4>अध्याय 4: शिकायत निवारण तंत्र</h4>
+
+                  <p>
+                    चूंकि ग्राहक संतुष्टि बैंकों की प्रमुख चिंता का विषय है, अतः व्यवसाय की प्रगति और सतत विकास को बनाए
+                    रखने
+                    के लिए त्वरित और कुशल सेवा प्रदान करना आवश्यक है। त्वरित और कुशल ग्राहक सेवा से न केवल बैंक में नए
+                    ग्राहक आकर्षित होंगे बल्कि मौजूदा ग्राहकों को बनाए रखने में भी मदद मिलेगी। ग्राहक शिकायतों का
+                    प्रबंधन
+                    कारोबारी प्रक्रिया का हिस्सा है। निवारण व्यवस्था (Redressal Mechanism) पर कोई चर्चा करने से पहले यह
+                    उपयोगी होगा कि शिकायत का अर्थ जानें और बैंकों के छोटे ग्राहकों की कुछ सामान्य शिकायतों को समझें।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="5">
+                  <h4>अध्याय 5: वित्तीय समावेशन</h4>
+
+                  <p>
+                    देश में ऐसे लोगों की बड़ी संख्या है जिनके लिए औपचारिक वित्तीय प्रणाली अभी भी सुलभ नहीं है। हरेक के
+                    लिए
+                    वित्तीय सेवाओं की सुलभता आवश्यक है। ऐसी स्थिति को वित्तीय वंचन (Financial Exclusion) कहा जाता है
+                    जिसमें
+                    लोगों के लिए औपचारिक वित्तीय संस्थानों के वित्तीय उत्पादों की सुलभता नहीं हो पाती है। ऐसी स्थिति के
+                    परिणामस्वरूप कतिपय आर्थिक और सामाजिक रूप से अवांछनीय परिणाम देखे जा सकते हैं। बैंक अंतिम चरण में
+                    वित्तीय
+                    समावेशन लक्ष्य को स्वयं हासिल नहीं कर पाएंगे और उन्हें मध्यस्थलियों की सहायता की आवश्यकता हो सकती
+                    है।
+                    उपयुक्त व्यवसाय मॉडल से साथ औपचारिक वित्तीय प्रणाली ऐसे ‘वंचितों’ से वित्तीय सेवाओं की अनुस मांग की
+                    अत्यधिक संभावनाओं का लाभ उठा सकती है। सकती है। माइक्रोफ़ाइनेंस संस्थानों (Microfinance Institutions)
+                    ने
+                    यह साबित कर दिया है कि वे सबसे निचले पायदान वाले व्यक्ति तक लाभकारी ढंग से पहुँच सकते हैं।
+                    एसएचजी–बैंक
+                    लिंकेज (SHG-bank linkage) एक अन्य चैनल है जिसके जरिए अर्थव्यवस्था के वंचित तबके तक पहुंचा जा सकता
+                    है।
+                    वंचितों तक पहुंचने के लिए अन्य नवोन्मेषी चैनल भी विकसित करने की जरूरत है। अंत में, ‘वित्तीय रूप से
+                    वंचित’ वर्ग को संगठित वित्तीय प्रणाली का हिस्सा बनने वाले लाभों के बारे में शिक्षित करने की जरूरत
+                    है।
+                    यदि माइक्रोफ़ाइनेंस (microfinance) को अपना दायरा बढ़ाना है, और संपूर्ण वित्तीय समावेशन के लक्ष्य को
+                    हासिल करना है तो वित्तीय साक्षरता और उत्पाद नवोन्मेष (product innovation) समय की जरूरत है।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="6">
+                  <h4>अध्याय 6: बिजनेस कॉरेस्पोंडेंट/बिजनेस फैसिलिटेटर (BC/BF) मॉडल: वित्तीय समावेशन का माध्यम</h4>
+
+                  <p>
+                    वर्ष 2005–06 के केंद्रीय बजट में माननीय वित्त मंत्री ने भारतीय रिजर्व बैंक (RBI) को अनुदेशित किया था
+                    कि
+                    उसे ग्रामीण और कृषि क्षेत्रों को ऋण सहायता प्रदान करने के लिए सिविल सोसाइटी संगठनों, ग्रामीण कियोस्क
+                    एवं
+                    ग्रामीण ज्ञान केंद्रों के बुनियादी ढांचे का उपयोग करके बैंकों को ‘एजेंसी मॉडल’ अपनाने की अनुमति देने
+                    के
+                    मुद्दे पर विचार करना चाहिए। इसके बाद, आरबीआई ने ग्रामीण ऋण और माइक्रोफ़ाइनेंस से संबंधित मुद्दों पर
+                    विचार करने के लिए एक आंतरिक समूह का गठन किया और तत्कालीन मुख्य महाप्रबंधक और कृषि बैंकिंग कॉलेज
+                    (CAB),
+                    आरबीआई, पुणे के प्रिंसिपल, श्री एच.आर. खान को उसका अध्यक्ष बनाया ताकि बैंक विशेषकर सेवा-विहीन
+                    क्षेत्रों
+                    को और व्यापक वित्तीय सेवाओं को और गहरा और व्यापक बनाने के लिए नीतिगत निर्णय देने में अग्रणी बना
+                    सकें। इस
+                    समूह ने एमएफआइ (MFIs) / एनबीएफसी (NBFCs) और अन्य बाहरी एनजीओ (NGOs), सिविल सोसाइटी संगठनों (Civil
+                    Society Organisations) या अन्य बाहरी (external entities) की सेवाओं का लाभ उठाते हुए ‘पास थ्रू (pass
+                    through)’ एजेंटों के रूप में क्रमश: गैर–वित्तीय सहायता और वित्तीय सेवाएँ प्रदान करने के लिए दो मॉडल
+                    अर्थात् बिजनेस फैसिलिटेटर मॉडल और बिजनेस कॉरेस्पोंडेंट मॉडल अपनाने का सुझाव दिया।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="7">
+                  <h4>अध्याय 7: जोखिम और धोखाधड़ी प्रबंधन</h4>
+
+                  <p>
+                    जोखिम वित्तीय सेवाओं का एक अभिन्न अंग है। आसान शब्दों में, जोखिम एक ऐसी प्रतिकूल घटना है, जिसके कारण
+                    वित्तीय संस्थानों (financial organization) की आय का नुकसान हो सकता है। किसी भी वित्तीय संगठन के लिए
+                    जोखिम कम करना एक कठिन काम है। बीसीए (BCA) और बैंकों के पास एक सक्रिय जोखिम प्रबंधन प्रणाली का होना
+                    महत्वपूर्ण है, जिसमें जोखिम वाली स्थितियों की निरंतर समीक्षा होती है और उन जोखिमों को कम करने का
+                    उपाय
+                    होता है। एक बैंक के लिए, सभी जोखिमों को दूर करना असंभव है, हालांकि जोखिम प्रबंधन का लक्ष्य है जोखिम
+                    का
+                    लगातार मूल्यांकन करना और उन्हें कम करते रहना।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="8">
+                  <h4>अध्याय 8: पीएमजेडीवाई (PMJDY), पीएमजेजेबीवाई (PMJJBY), पीएमएसबीवाई (PMSBY) और एपीवाई (APY)</h4>
+
+                  <p>
+                    वित्तीय समावेशन (financial inclusion) सुनिश्चित करने के लिए, भारतीय रिज़र्व बैंक और भारत सरकार ने कई
+                    काम
+                    किए हैं। इन कामों में शामिल हैं प्रमुख वाणिज्यिक बैंकों का राष्ट्रीयकरण, बैंक के शाखा नेटवर्क का
+                    प्रसार,
+                    सहकारी (Co-operative) और क्षेत्रीय ग्रामीण बैंकों (RRBs) की स्थापना और प्रसार, प्रायोरिटी सेक्टर
+                    लेंडिंग
+                    शुरू करना, लीड बैंक स्कीम, स्वयं सहायता समूहों (SHGs) का गठन और सरकार प्रायोजित कार्यक्रमों को लागू
+                    करने
+                    के लिए राज्य विशेष उपाय को अपनाना। आरबीआई द्वारा बिजनेस कॉरेस्पोंडेंट्स नामक एजेंटों के जरिए समाज के
+                    वित्तीय रूप से वंचित लोगों को बिना शाखा वाली बैंकिंग के साथ औपचारिक वित्तीय प्रणाली में शामिल करने
+                    का
+                    प्रयास वर्ष 2006 में शुरू किया गया था। वर्ष 2011 में, भारत सरकार ने 74,000 से अधिक गाँवों को बैंकिंग
+                    सुविधाओं में शामिल करने के लिए “स्वाभिमान” अभियान (2000 से अधिक आबादी वाली बस्तियों में बैंकिंग
+                    सुविधाएँ
+                    प्रदान करने के लिए एक वित्तीय साक्षरता कार्यक्रम) शुरू करके कार्यक्रम को गंभीरता के साथ आगे बढ़ाया।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="9">
+                  <h4>अध्याय 9: मूलभूत तकनीकी कौशल (TECHNICAL SKILLS) (माइक्रो–एटीएम, बायोमेट्रिक्स और अन्य डिवाइसेस,
+                    कनेक्टिविटी की मूल समस्याओं को संभालना)</h4>
+
+                  <p>
+                    बीसी (BC) के पास दैनिक रूप से इस्तेमाल होने वाले माइक्रो एटीएम और अन्य डिवाइस को संभालने करने के लिए
+                    बैंकिंग में इस्तेमाल होने वाली तकनीक की पर्याप्त जानकारी और आवश्यक कुशलताएँ होनी चाहिए। तकनीकी का
+                    संचालन
+                    करते समय, बीसी को तकनीक के इस्तेमाल से संबंधित समस्याओं और साथ ही कनेक्टिविटी से जुड़ी समस्याओं का
+                    सामना
+                    करना पड़ता है। बीसी को डिवाइस के परिचालन में इस्तेमाल होने वाली तकनीक और इन डिवाइस को संभालने करते
+                    समय
+                    संभावित रूप से पाई जाने वाली आम समस्याओं/खामियों की स्थितियों को समझकर ऐसी अचानक आने वाली
+                    परिस्थितियों
+                    को संभालने के लिए तैयार रहना चाहिए।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="10">
+                  <h4>अध्याय 10: डिजिटल बैंकिंग उत्पाद</h4>
+
+                  <p>
+                    वित्तीय समावेशन (Financial Inclusion) में डिजिटल बैंकिंग उत्पाद महत्वपूर्ण भूमिका निभाते हैं।
+                    पीएमजेडीवाई (PMJDY) के अंतर्गत 49.08 करोड़ से अधिक खाते खुल चुके हैं (24 मई 2023 तक)। इन खाता धारकों
+                    को
+                    अपने नियमित लेनदेन करने के लिए डिजिटल बैंकिंग उत्पादों के लिए सपोर्ट की आवश्यकता होगी। डिजिटल
+                    बैंकिंग नई
+                    तकनीकों और बैंकिंग टूल्स के इस्तेमाल के लिए इलेक्ट्रॉनिक बैंकिंग के क्षेत्र में एक नई अवधारणा है।
+                    इसका
+                    उद्देश्य है डिजिटल (अर्थात्, कंप्यूटर आधारित) तकनीकों की शक्तियों का लाभ उठाना, मानक
+                    ऑनलाइन/मोबाइल/इलेक्ट्रॉनिक बैंकिंग सेवाओं को एक साथ जोड़ना, प्रदान की गई बैंकिंग सेवा और यूज़र अनुभव
+                    के
+                    मूल्य को उन्नत करना और बढ़ाना।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="11">
+                  <h4>अध्याय 11: संचार और वित्तीय परामर्श (वित्तीय साक्षरता और वित्तीय शिक्षा सहित)</h4>
+
+                  <p>
+                    वित्तीय साक्षरता (Financial Literacy) रुपए-पैसे या वित्तीय सेवाओं के बारे में सोच-समझ कर निर्णय लेने
+                    की
+                    क्षमता या समझ है, जो किसी व्यक्ति की ज़रूरतों के अनुकूल होती है। लोगों के मन में बचत करने की अनिच्छा
+                    संभवतः वित्तीय साक्षरता की कमी का सबसे बुरा प्रभाव है। 320 मिलियन वैतनिक पेड कार्यबल के ऊपर
+                    सर्वेक्षण
+                    किए गए आय और बचत सर्वेक्षण के अनुसार, लगभग 60 प्रतिशत लोग सोने और प्रॉपर्टी समेत वित्तीय प्रपत्रों
+                    (financial instruments) में बचत के लिए कोई पैसा अलग नहीं रखते हैं। इसलिए, इन वंचित लोगों की वित्तीय
+                    शिक्षा, उनके बीच वित्तीय साक्षरता फैलाने के लिए ज़रूरी है।
+                  </p>
+                </ng-container>
+
+                <!-- ========== अध्याय 5 ========== -->
+                <ng-container *ngSwitchCase="12">
+                  <h4>अध्याय 12: विभिन्न प्रकार के ग्राहकों को कैसे संभालें?</h4>
+
+                  <p>
+                    वित्तीय समावेशन (financial inclusion) को बढ़ाने में, वित्तीय रूप से वंचित (financially excluded)’
+                    लोगों
+                    की ग्राहक सेवा, ‘वित्तीय रूप से शामिल’ लोगों की तुलना में अधिक महत्वपूर्ण और कठिन है। बैंकों को बहुत
+                    हद
+                    तक ऐसे स्थानीय लोगों पर निर्भर रहना होगा, जो ग्रामीण अर्थव्यवस्था, ग्रामीण मनोभाव, ग्रामीण बोल-चाल
+                    और
+                    ग्रामीण लोगों को समझते हैं। बिजनस कॉर्रेस्पोंडेंट बैंक और आर्थिक रूप से वंचित लोगों के बीच का एक
+                    मध्यस्थ
+                    है या पुल के समान है। वह उन क्षेत्रों में बैंक की तरह काम करता है जहाँ कोई शाखा नहीं है।
+                  </p>
+                  <p>उसे बैंकिंग और वित्त संबंधी अनेक मामलों में लोगों की सीधे सहायता करनी होती है। इस बात की अपेक्षा की
+                    जाती है कि वे वित्तीय समावेशन (financial inclusion) के मामले में इलाके में रहने वाले लोगों के लिए एक
+                    मित्र, दार्शनिक (दार्शनिक) और मार्गदर्शक की भूमिका निभाएंगे। अपनी भूमिका में, उसे बैंकरों के साथ-साथ
+                    इलाके के लोगों के साथ बातचीत करनी होगी। इसलिए, बीसीए (BCA) की सफलता उस प्रभावशीलता पर निर्भर करती है
+                    जिस
+                    प्रभावशीलता के साथ वह इन लोगों के साथ संवाद करने में सक्षम होता है।
+                  </p>
+                </ng-container>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 style-right">
+          <div class="border-container">
+            <!-- Tabs -->
+            <ul class="" role="tablist">
+              <li class="" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#overview" type="button"
+                  (click)="playOverview()">
+                  सारांश
+                </button>
+              </li>
+
+              <li class="" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#videos" type="button">
+                  वीडियो सूची
+                </button>
+              </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="overview">
+                <div class=" baarset gap-2">
+                  <div class="fw-bold text-primary" *ngIf="activeSection === 0">
+                    <img src="images/dott.gif" class="img-fluid">
+                  </div>
+                  <div>
+                    <div class="fw-medium">
+                      <h6 class="fw-semibold chap-1">
+                        अध्याय {{ chapterId }} सारांश:
+                      </h6>
+                      <h6 class="fw-semibold">
+                        {{ currentChapterTopic }}
+                      </h6>
+                    </div>
+                    <div class="time">
+                      {{ overviewDuration }} Minutes
+                    </div>
+                  </div>
+                </div>
+
+                <hr />
+
+                <p class="small">
+                  इस व्याख्यान के बाद, आप घर्षण, न्यूटन के गति के नियमों और वास्तविक जीवन में उनके अनुप्रयोग के बारे में
+                  जानेंगे। आप समझेंगे कि वस्तुएँ गतिमान क्यों होती हैं या स्थिर क्यों रहती हैं, और विभिन्न बल एक दूसरे
+                  के साथ कैसे परस्पर क्रिया करते हैं।
+                </p>
+              </div>
+
+              <div class="tab-pane fade" id="videos">
+                <!-- List -->
+                <div class="list">
+                  <div class="item" *ngFor="let section of chapterSections[chapterId]" [ngClass]="{ 
+       'active': activeSection === section.id,
+       'disabled-section': !isRegistered || !hasVideo(section)
+     }" (click)="isRegistered && hasVideo(section) 
+                ? onSectionSelect(section.id) 
+                : (!isRegistered ? showRegistrationWarning() : null)"
+                    [title]="!isRegistered ? 'पंजीकरण के बाद ही उपलब्ध' : ''">
+
+                    <!-- 🔵 Active → show dott.gif -->
+                    <div class="fw-bold text-primary" *ngIf="activeSection === section.id">
+                      <img src="images/dott.gif" class="img-fluid">
+                    </div>
+
+                    <div class="left">
+                      <!-- ▶️ Inactive → show video icon -->
+                      <span class="video-icon" *ngIf="activeSection !== section.id">
+                        <img src="images/iconvideo.png" class="img-fluid">
+                      </span>
+
+                      <div>
+                        <div class="title">{{ section.title }}</div>
+                        <div class="time" *ngIf="hasVideo(section)">
+                          {{ section.duration || 'Loading...' }} Minutes
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-check custom-check">
+                      <input class="form-check-input" type="checkbox" [checked]="completedSections.includes(section.id)"
+                        disabled />
+                      <label class="form-check-label"></label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- ✅ Chat box -->
+            <div class="chat-box" *ngIf="isBoxVisible">
+              <div class="chat-header">
+                <span class="span">
+                  <img src="images/chat-boot.png" class="img-fluid" />
+                  <h2>
+                    मुझसे पूछें<br />
+                    <p class="color-green">ऑनलाइन</p>
+                  </h2>
+                </span>
+                <button class="closee" (click)="toggleBox()">
+                  <img src="images/closee.png" class="img-fluid" />
+                </button>
+              </div>
+              <hr class="hr-border" />
+              <div class="only-chats">
+                <div *ngFor="let msg of messages" class="chat-row" [ngClass]="msg.sender">
+
+                  <!-- USER MESSAGE -->
+                  <div *ngIf="msg.sender === 'user'" class="user-bubble">
+                    {{ msg.text }}
+                  </div>
+
+                  <!-- BOT MESSAGE -->
+                  <div *ngIf="msg.sender === 'bot'" class="bot-wrapper">
+
+                    <!-- AI Avatar (hide ONLY for the speaking message) -->
+                    <img *ngIf="!msg.isSpeaking" src="images/chat-boot.png" class="bot-avatar"
+                      [class.large]="msg.isLargeAvatar" />
+                    <!-- Thinking GIF -->
+                    <img *ngIf="msg.isThinking" src="images/dott.gif" class="thinking-gif" />
+
+                    <!-- Bot Text -->
+                    <div *ngIf="!msg.isThinking" class="bot-bubble">
+                      {{ msg.text }}
+                    </div>
+
+                  </div>
+                </div>
+                <!-- AI SPEAKING GIF (RIGHT SIDE) -->
+                <div class="ai-speaking-wrapper" *ngIf="currentAudio">
+                  <div class="ai-speaking" *ngIf="isBotSpeaking">
+                    <img src="images/menspeak.gif" class="ai-speaking-gif" />
+                  </div>
+                  <button *ngIf="!isBotAudioPaused" class="audio-btn audio-below-gif" (click)="pauseBotAudio()">
+                    🔊
+                  </button>
+                  <button *ngIf="isBotAudioPaused" class="audio-btn audio-below-gif" (click)="resumeBotAudio()">
+                    🔇
+                  </button>
+                </div>
+                <div *ngIf="loading" class="loading-text">एआई जवाब दे रहा है...</div>
+              </div>
+              <div class="chat-body">
+                <div class="chat-text">
+                  <input #chatInput type="text" class="form-control input-query" placeholder="Write your Query..."
+                    [(ngModel)]="userInput" (keyup.enter)="sendMessage()" />
+                  <button class="send-btnnn mic-btn" (mousedown)="startRecording()" (mouseup)="stopRecording()"
+                    (touchstart)="startRecording()" (touchend)="stopRecording()">
+                    <img src="images/voice.png" class="img-fluid voice-mrgn" [style.opacity]="isRecording ? '1' : '0.4'"
+                      title="Hold to speak" />
+                  </button>
+                  <button class="send-btnnn" (click)="sendMessage()">
+                    <img src="images/send.png" class="img-fluid" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ✅ चैट बॉक्स -->
+          <!-- <div class="chat-box" *ngIf="isBoxVisible">
+            <div class="chat-header">
+              <span class="span">
+                <img src="images/chat-boot.png" class="img-fluid" />
+                <h2>
+                  मुझसे पूछें<br />
+                  <p class="color-green">ऑनलाइन</p>
+                </h2>
+              </span>
+              <button class="closee" (click)="toggleBox()">
+                <img src="images/closee.png" class="img-fluid" />
+              </button>
+            </div>
+            <hr class="hr-border" />
+            <div class="only-chats">
+              <div *ngFor="let msg of messages" [ngClass]="msg.sender">
+                <span>{{ msg.text }}</span>
+              </div>
+              <div *ngIf="loading" class="loading-text">AI उत्तर दे रहा है...</div>
+            </div>
+            <div class="chat-body">
+              <div class="chat-text">
+                <input type="text" class="form-control input-query" placeholder="अपना प्रश्न लिखें..."
+                  [(ngModel)]="userInput" (keyup.enter)="sendMessage()" />
+                <button class="send-btnnn mic-btn" (mousedown)="startRecording()" (mouseup)="stopRecording()"
+                  (touchstart)="startRecording()" (touchend)="stopRecording()">
+                  <img src="images/voice.png" class="img-fluid voice-mrgn" [style.opacity]="isRecording ? '1' : '0.4'"
+                    title="Hold to speak" />
+                </button>
+                <button class="send-btnnn" (click)="sendMessage()">
+                  <img src="images/send.png" class="img-fluid" />
+                </button>
+              </div>
+            </div>
+          </div> -->
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+</div>

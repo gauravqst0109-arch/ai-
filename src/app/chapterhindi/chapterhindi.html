@@ -1,0 +1,237 @@
+<header class="header-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="school">
+                    <div class="header-logowhite">
+                        <a><img src="images/logowhite.png" class="img-fluid"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-8 col-sm-12">
+                <div class="profile">
+                    <button class="border">प्रमाणपत्र डाउनलोड करें</button>
+                    <button class="text-color" [class.disabled-btn]="!canAccessExamAndReport"
+                        (click)="canAccessExamAndReport ? goToselfassessmentreport() : showRegisterAlert()">
+                        स्व-मूल्यांकन रिपोर्ट
+                    </button>
+                    <button class="blue" [class.disabled-btn]="!canAccessExamAndReport"
+                        (click)="onRegisterForExamClickHindi()">
+                        परीक्षा के लिए पंजीकरण करें
+                    </button>
+                    <div class="profile-menu">
+                        <a class="profile-box">
+                            <h2>
+                                <b><img src="images/pic.png" class="img-fluid"></b>
+                                {{ username }}
+                            </h2>
+                        </a>
+                        <div class="openmenu">
+                            <!-- <span>
+                                <h2><b><img src="images/setting.png" class="img-fluid"></b>सेटिंग</h2>
+                            </span> -->
+                            <span>
+                                <h2 (click)="router.navigate(['/'])">
+                                    <b><img src="images/logout.png" class="img-fluid"></b>लॉग आउट
+                                </h2>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<div class="main">
+    <header class="header-tops">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="school">
+                        <div class="header-text">
+                            <h1>नमस्ते {{ username }}</h1>
+                            <h2>IIBF बीसी प्रशिक्षण - बेसिक कोर्स</h2>
+                            <span class="date-times">
+                                {{ currentDateTime | date: 'MMMM d, y | h:mm:ss a' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-12 lang-flex">
+                    <div class="profile" *ngIf="showRegisterNowButton">
+                        <button class="take-self-btn" (click)="router.navigate(['/register'])">
+                            सीखने के लिए अभी पंजीकरण करें
+                        </button>
+                    </div>
+                    <div class="lang-switch">
+                        <div class="label">
+                            <span class="icon"><img src="/images/EnHi.png" class="img-fluid"></span>
+                            <h2 class="text">भाषा बदलें</h2>
+                        </div>
+
+                        <div class="toggle">
+                            <span class="lang">हिंदी</span>
+                            <label class="switch">
+                                <input type="checkbox" (change)="toggleLanguage()" [checked]="isEnglish" />
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <section class="show-me-chapter">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="chapter-box">
+                        <div class="radios">
+
+                            <span>
+                                <h2>मुझे दिखाएँ</h2>
+                                <input type="radio" name="chapterFilter" checked (change)="selectedFilter = 'all'" />
+                                <label> सभी</label>
+                            </span>
+
+                            <span>
+                                <input type="radio" name="chapterFilter" (change)="selectedFilter = 'pending'" />
+                                <label> लंबित</label>
+                            </span>
+
+                            <span>
+                                <input type="radio" name="chapterFilter" (change)="selectedFilter = 'completed'" />
+                                <label> पूर्ण हुआ</label>
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="chapter-row">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6" *ngFor="let chapter of filteredChapters">
+                    <div class="course-card">
+
+                        <div class="image-wrapper">
+                            <img [src]="chapter.thumbnail" class="img-fluid img-lock">
+                            <!-- PLAY ICON -->
+                            <div class="play-icon" *ngIf="!chapter.locked" (click)="openChapter(chapter)">
+                                ▶
+                            </div>
+                            <!-- SCORE -->
+                            <div class="play-icon">▶</div>
+
+                            <div class="score" *ngIf="chapter.attempted">
+                                अंक: <b>{{ chapter.score }}/{{ chapter.totalQuestions }}</b>
+                            </div>
+                            <div class="score" *ngIf="!chapter.attempted">
+                                अंक: <b>0/5</b>
+                            </div>
+
+
+                        </div>
+
+                        <!-- DEFAULT CARD -->
+                        <div class="content" (click)="openChapter(chapter)">
+                            <h4 class="chapter">
+                                अध्याय - {{ chapter.id }}
+                            </h4>
+
+                            <h3 class="title">
+                                {{ chapter.description }}
+                            </h3>
+
+                            <div class="progress-section">
+                                <div class="progress-bar">
+                                    <span [style.width.%]="getVideoProgress(chapter)">
+                                    </span>
+                                </div>
+                                <div class="meta">
+                                    <span>{{ getVideoProgress(chapter) }}% पूर्ण</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HOVER CARD -->
+                        <div class="content2">
+                            <h4 class="chapter">
+                                अध्याय - {{ chapter.id }}
+                            </h4>
+
+                            <h3 class="title">
+                                {{ chapter.description }}
+                            </h3>
+
+                            <div class="progress-section">
+                                <div class="progress-bar">
+                                    <span [style.width.%]="getVideoProgress(chapter)">
+                                    </span>
+                                </div>
+                                <div class="meta">
+                                    <span>{{ getVideoProgress(chapter) }}% पूर्ण</span>
+                                </div>
+                            </div>
+
+                            <div class="actions">
+                                <button class="btn outline"
+                                    [class.disabled-btn]="!isRegistered || getVideoProgress(chapter) < 100"
+                                    (click)="onTakeTestClick(chapter, $event)">
+                                    मूल्यांकन करें
+                                </button>
+                                <button class="btn filled" (click)="playLecture(chapter, $event)">
+                                    ▶ प्ले करें
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="ober" *ngIf="showWelcomePopup">
+        <div class="welcome-screen">
+            <!-- Close Button -->
+            <button class="close-btn" aria-label="Close" (click)="closeWelcomePopup()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <!-- Logo -->
+            <div class="logo-container">
+                <img src="images/model-logo.png" class="img-fluid">
+            </div>
+            <!-- Welcome Content -->
+            <div class="text-content">
+                <h1 *ngIf="isRegistered; else guestWelcome">
+                    👋{{ welcomeName }}, वापसी पर स्वागत है <span class="emoji-wave"></span>
+                </h1>
+                <ng-template #guestWelcome>
+                    <h1>
+                        स्वागत, अतिथि <span class="emoji-wave">👋</span>
+                    </h1>
+                </ng-template>
+                <p *ngIf="isRegistered; else guestText">
+                    आपका एआई लर्निंग असिस्टेंट तैयार है
+                </p>
+                <ng-template #guestText>
+                    <p>हमारा एआई लर्निंग असिस्टेंट तैयार है। हमारी सामग्री को जानने के लिए पंजीकरण करें।</p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

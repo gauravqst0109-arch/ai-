@@ -1,0 +1,258 @@
+/*----------Login-css-start--------------------*/
+
+
+// input.ng-invalid.ng-touched,
+// select.ng-invalid.ng-touched {
+//     border: 1px solid red !important;
+// }
+
+.error-text {
+    color: red;
+    font-size: 12px;
+    margin-bottom: 10px;
+    display: block;
+    text-align: left;
+}
+.error{
+    color: red;
+}
+
+.login-wrapper {
+    background-color: #3E36B0;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+    color: #fff;
+    position: absolute;
+    top: 40%;
+    right: 0%;
+    transform: translate(-50%, -30%);
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.value-box {
+    color: #000;
+    border: 1px solid #8AC0FF;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.value-box3 {
+    width: 84%;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border: none;
+    padding: 0px 0px 0px 6px;
+}
+
+.input-box {
+    margin-bottom: 0px !important;
+    border: 1px solid #8AC0FF;
+}
+
+.input-box:focus {
+    border-color: #8AC0FF;
+    border: 1px solid #8AC0FF;
+}
+
+// .setflex {
+//     display: flex;
+//     width: 100%;
+// }
+.setflex small {
+    font-size: .875em;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.value-box2 {
+    color: #000;
+    padding: 12px 20px;
+    // padding-left: 85px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    border: none;
+    /* width: 90%; */
+    width: calc(90% - -40px);
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+
+
+    &:focus {
+        box-shadow: none;
+    }
+}
+
+.otp-btn {
+    margin-top: 20px;
+}
+
+select.login-input {
+    color: #000;
+    border: 1px solid #8AC0FF;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    appearance: auto;
+}
+
+/* Label default position */
+.floating-label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    color: #999;
+    font-size: 14px;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+    background: #fff;
+    padding: 0 5px;
+}
+
+.floating-label2 {
+    position: absolute;
+    top: 50%;
+    left: 16%;
+    color: #999;
+    font-size: 14px;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+    background: #fff;
+    padding: 0 5px;
+}
+
+/* When input is focused or has value */
+.value-box:focus+.floating-label,
+.value-box:not(:placeholder-shown)+.floating-label {
+    top: 0px;
+    color: #000;
+    background: #e8f0fd;
+}
+
+.value-box2:focus+.floating-label2,
+.value-box2:not(:placeholder-shown)+.floating-label2 {
+    top: 0px;
+    color: #000;
+    background: #e8f0fd;
+}
+
+select:valid+label,
+select:focus+label {
+    top: 0px;
+    color: #000;
+    background: #e8f0fd;
+}
+
+/* Focus border */
+.value-box:focus {
+    border-color: none;
+    box-shadow: none;
+}
+
+.mobile-input {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 14px 14px 90px;
+    /* space for flag + code */
+    font-size: 15px;
+    border: 2px solid #4a52ff;
+    border-radius: 10px;
+    outline: none;
+    background-color: #fff;
+    /* Flag image */
+    background-image: url("https://flagcdn.com/w20/us.png");
+    background-repeat: no-repeat;
+    background-position: 16px center;
+    background-size: 20px 14px;
+}
+
+.span2 {
+    background: #fff;
+    padding: 0px 10px;
+    z-index: 999;
+    color: #000;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 16%;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    float: left;
+    height: 50px;
+}
+
+
+
+/*----------Login-css-end----------------------*/
+
+
+@media (max-width: 1399px) {
+    .login-wrapper {
+        max-width: 500px;
+        padding: 16px 15px;
+        top: 30%;
+        right: 0%;
+        transform: translate(-30%, -30%);
+    }
+
+    .ipem-logo {
+        width: 80px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .input-box {
+        margin-bottom: 30px;
+    }
+
+    .terms,
+    .signup {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .terms,
+    .signup {
+        font-size: 14px;
+    }
+
+    .login-wrapper {
+        width: 95%;
+        padding: 15px 15px;
+        top: 50%;
+        right: 0%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .Know-more {
+        bottom: 30px;
+        width: 100%;
+    }
+
+    .otp-boxes {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+    }
+}

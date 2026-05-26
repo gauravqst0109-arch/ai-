@@ -1,0 +1,73 @@
+/*----------otp-css-start--------------------*/
+.otp-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.login-input {
+    width: 55px;
+    height: 55px;
+    text-align: center;
+    outline: none;
+    transition: 0.2s;
+    color: #000;
+    border: 1px solid #E6E6E6;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+:focus {
+    color: #000;
+    border-color: #3f37ad;
+}
+
+::placeholder {
+    color: #000;
+}
+
+.timer {
+    margin: 15px 0px 70px;
+    text-align: center;
+    color: #fff;
+    font-weight: 500;
+
+    p {
+        color: #fff;
+        font-size: 40px;
+    }
+}
+
+.timer h6 {
+    cursor: pointer;
+    color: #deeaf7;
+}
+
+.timer h6.disabled {
+    color: #999;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
+
+/*----------otp-css-end----------------------*/
+p.text-danger.mt-2 {
+    margin-left: 15px !important;
+}
+
+@media (max-width: 767px) {
+    .otp-boxes {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .login-input {
+        width: 45px;
+        height: 45px;
+        padding: 12px 0px;
+    }
+}

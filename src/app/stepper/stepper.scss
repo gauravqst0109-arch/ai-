@@ -1,0 +1,45 @@
+.stepper-container {
+    width: 100%;
+    margin: 0px 0px 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.stepper-wrapper {
+    display: flex;
+    align-items: center;
+    // gap: 10px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+}
+
+.outer-circle {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.step.completed .inner-circle {
+    background: #000;
+}
+
+.line {
+    width: 55px;
+    height: 2px;
+    background: #000;
+}

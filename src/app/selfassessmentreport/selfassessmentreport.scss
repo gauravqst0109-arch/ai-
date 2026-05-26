@@ -1,0 +1,771 @@
+    .header-top {
+        background-image: url(/images/headerblue.jpg);
+        background-size: cover;
+        /* background-position: center; */
+        padding: 30px 30px;
+        background-repeat: no-repeat;
+    }
+
+    .header-logowhite {
+        a {
+            img {
+                width: 170px;
+            }
+        }
+    }
+
+    .profile {
+        display: flex;
+        align-items: center;
+        justify-content: end;
+
+        .blue {
+            background-color: #fff;
+            color: #3E36B0;
+            border-color: 1px solid #3E36B0 !important;
+        }
+
+        .text-color {
+            color: #fff;
+            background: none;
+            border: 1px solid #fff;
+        }
+
+        button {
+            background: #fff;
+            color: #3E36B0;
+            border: 1px solid #3E36B0;
+            padding: 10px 25px;
+            border-radius: 6px;
+            height: 40px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-left: 10px;
+        }
+
+        .border {
+            opacity: 0.5;
+        }
+
+        .profile-menu {
+            position: relative;
+
+            .profile-box {
+                display: inline-flex;
+                align-items: center;
+                border: 1px solid #D9D9D9;
+                border-radius: 7px;
+                padding: 10px 25px;
+                margin-left: 15px;
+                background: #fff;
+                height: 40px;
+
+                h2 {
+                    font-size: 16px;
+                    font-weight: 600;
+
+                    b {
+                        margin-right: 10px;
+
+                        img {
+                            width: 25px;
+                        }
+                    }
+                }
+            }
+
+            .openmenu {
+                background: #D9D9D9;
+                padding-top: 0px;
+                position: absolute;
+                top: 50px;
+                right: 0px;
+                z-index: 9999;
+                width: 125.6px;
+                border-radius: 7px;
+                border: 0px solid transparent;
+                display: none;
+
+                span {
+                    cursor: pointer;
+
+                    h2 {
+                        font-size: 14px;
+                        margin-bottom: 0px;
+                        padding: 5px 0px;
+
+                        b {
+                            margin: 0px 15px;
+                        }
+
+                        &:hover {
+                            background-color: #fff;
+                        }
+                    }
+                }
+            }
+
+            &:hover .openmenu {
+                display: block;
+            }
+        }
+    }
+
+    .main {
+        padding: 15px 30px;
+
+        .school {
+            display: flex;
+            align-items: center;
+
+            .btn-arrow {
+                border: none;
+                background: transparent;
+                padding: 0 15px 0px 0px;
+            }
+
+            .header-logo {
+                background: #000;
+                height: 60px;
+                width: 60px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 10px;
+
+                img {
+                    // height: 23px;
+                    // width: 23px;
+                }
+            }
+
+            .header-text {
+
+                h1 {
+                    font-size: 24px;
+                    font-weight: 700;
+                    letter-spacing: 0.3px;
+                    color: #000;
+                }
+
+                .date-times {
+                    font-size: 1rem;
+                    color: #474747;
+                    font-weight: 500;
+                }
+            }
+
+            @media (max-width: 1430px) {
+                .header-text {
+
+                    h1 {
+                        font-size: 20px;
+                        font-weight: 600;
+                    }
+                }
+            }
+
+            @media (max-width: 1265px) {
+                .header-text {
+
+                    h1 {
+                        font-size: 18px;
+                    }
+                }
+            }
+
+
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            justify-content: end;
+
+            .blue {
+                background-color: #3E36B0;
+                color: #fff;
+                border-color: 1px solid #3E36B0 !important;
+            }
+
+            .text-color {
+                color: #3E36B0;
+                border-color: 1px solid #3E36B0 !important;
+            }
+
+            button {
+                background: #fff;
+                color: #000;
+                border: 1px solid #3E36B0;
+                padding: 10px 15px;
+                border-radius: 6px;
+                height: 50px;
+                font-size: 14px;
+                font-weight: 500;
+                margin-left: 10px;
+            }
+
+            .profile-menu {
+                position: relative;
+
+                .profile-box {
+                    display: inline-flex;
+                    align-items: center;
+                    border: 1px solid #D9D9D9;
+                    border-radius: 7px;
+                    padding: 10px 15px;
+                    margin-left: 15px;
+
+                    h2 {
+                        font-size: 16px;
+                        font-weight: 600;
+
+                        b {
+                            margin-right: 10px;
+                        }
+                    }
+                }
+
+                .openmenu {
+                    background: #D9D9D9;
+                    padding-top: 0px;
+                    position: absolute;
+                    top: 50px;
+                    right: 0px;
+                    z-index: 9999;
+                    width: 125.6px;
+                    border-radius: 7px;
+                    border: 0px solid transparent;
+                    display: none;
+
+                    span {
+                        cursor: pointer;
+
+                        h2 {
+                            font-size: 14px;
+                            margin-bottom: 0px;
+                            padding: 5px 0px;
+
+                            b {
+                                margin: 0px 15px;
+                            }
+
+                            &:hover {
+                                background-color: #fff;
+                            }
+                        }
+                    }
+                }
+
+                &:hover .openmenu {
+                    display: block;
+                }
+            }
+        }
+
+        //-------------Header-css-end----------------------//
+        .show-me-chapter {
+            margin-top: 5px;
+
+            .chapter-box {
+                margin-top: 10px;
+
+                h2 {
+                    font-size: 25px;
+                    font-weight: 700;
+                    color: #000;
+                    margin: 10px 0px 10px;
+                }
+
+                p {
+                    font-size: 16;
+                    color: #666;
+                }
+            }
+        }
+
+
+
+
+        .course-card {
+            background-color: #fff;
+
+            .cards {
+                display: inline-flex;
+                gap: 1rem;
+
+            }
+
+            .card-content {
+                h3 {
+                    font-size: 20px;
+                    font-weight: 700;
+                }
+
+                h4 {
+                    font-size: 16x;
+                    font-weight: 600;
+                    margin-bottom: 6px;
+                }
+
+                p {
+                    font-size: 14px;
+                    color: #343434;
+                    font-weight: 500;
+                    line-height: 23px;
+                }
+            }
+
+            // .align-set {
+            //     display: flex;
+            //     align-items: center;
+            // }
+
+            .chapter-list {
+                border: 1px solid #D1D7DC;
+                border-radius: 10px;
+                padding: 15px;
+                padding-bottom: 5px;
+
+                .result-cardss {
+                    background: #eef9f1;
+                    border-radius: 10px;
+                    padding: 10px;
+                    margin-bottom: 15px;
+                    min-height: 100px;
+                }
+
+
+                .result-cardss h3 {
+                    margin: 0 0 25px;
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #000;
+                }
+
+
+                .status {
+                    display: inline-block;
+                    background: #2db463;
+                    color: #fff;
+                    padding: 4px 12px;
+                    font-size: 12px;
+                    border-radius: 20px;
+                    margin-bottom: 6px;
+                    cursor: pointer;
+                }
+
+                .mark-btn {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+
+                .marks {
+                    font-size: 8px;
+                    color: #333;
+                }
+
+                .marks strong {
+                    font-size: 8px;
+                }
+
+                h2 {
+                    font-size: 30px;
+                    font-weight: 700;
+                    margin-bottom: 20px;
+                }
+
+            }
+
+            .bc-traning-right {
+                background: #F5F5FB;
+                border-radius: 10px;
+                border: 1px solid #E3E2F3;
+                padding: 40px 40px 20px;
+                min-height: 580px;
+
+
+
+                .final-result {
+
+                    h2 {
+                        font-size: 24px;
+                        font-weight: 700;
+                        margin-bottom: 30px;
+
+
+                        .green-text {
+                            color: #3DBD68;
+                        }
+
+                        .red-text {
+                            color: #40bd6b;
+                        }
+
+                        p {
+                            margin: 0px;
+                            font-size: 20px;
+                        }
+                    }
+
+
+                    p:not(.result-message) {
+                        font-size: 20px;
+                        font-weight: 600;
+                        line-height: 30px;
+                        letter-spacing: 0.3px;
+                        margin: 15px 0px 40px;
+
+                        strong {
+                            color: #E50200;
+                        }
+                    }
+
+                    .lineside {
+
+                        img {
+                            width: 192px;
+                        }
+                    }
+
+
+                    .click-here {
+                        background: #3E36B0;
+                        color: #fff;
+                        border: 1px solid #3E36B0;
+                        padding: 10px 15px;
+                        border-radius: 6px;
+                        font-size: 16px;
+                        font-weight: 500;
+                        margin-top: 30px;
+                        display: block;
+                        text-align: center;
+                        cursor: pointer;
+
+                        &:hover {
+                            background: #2e2885;
+                        }
+                    }
+                }
+
+                .finalimage {
+                    text-align: right;
+
+                    img {
+                        width: 150px;
+                    }
+                }
+            }
+        }
+    }
+
+    /* ===============================
+    SELF ASSESSMENT SCORE CARD UI
+    =============================== */
+
+    /* LIGHT RED CARD FOR DISQUALIFIED */
+    .result-cardss.light-red-bg {
+        background-color: #fadddd !important;
+    }
+
+    /* ===============================
+    DISQUALIFIED – RED WITH WHITE TEXT
+    =============================== */
+
+    /* Status pill */
+    .result-cardss .status.red-text {
+        background-color: #ff0000 !important;
+        color: #ffffff !important;
+    }
+
+    /* Qualified pill (safe re-define) */
+    // .result-cardss .status.green-text {
+    //     background-color: #3cb371;
+    //     color: #ffffff;
+    // }
+
+    /* Light red background for disqualified card */
+    // .result-cardss.light-red-bg {
+    //     background-color: #fff1f1 !important;
+    // }
+
+
+    /* CHAPTER TITLE */
+    // .result-cardss h3 {
+    //     font-size: 14px;
+    //     font-weight: 700;
+    //     margin-bottom: 16px;
+    // }
+
+    /* STATUS + RETRY ROW */
+    // .result-cardss .status {
+    //     display: inline-flex;
+    //     align-items: center;
+    //     gap: 10px;
+    //     padding: 4px 12px;
+    //     border-radius: 20px;
+    //     font-size: 12px;
+    //     font-weight: 600;
+    //     color: #fff;
+    // }
+
+    /* QUALIFIED PILL */
+    // .result-cardss .status.green-text {
+    //     background-color: #3cb371;
+    // }
+
+    /* DISQUALIFIED PILL */
+    // .result-cardss .status.red-text {
+    //     background-color: #ff0000;
+    // }
+
+    /* ===============================
+    RETRY BUTTON
+    =============================== */
+    .result-cardss button {
+        background-color: #3e36b0;
+        color: #fff;
+        border: none;
+        padding: 4px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+    // .result-cardss button:hover {
+    //     background-color: #2e2885;
+    // }
+
+    /* ===============================
+    FORCE SINGLE LINE CONTENT
+    =============================== */
+
+    /* Card container */
+    .result-cardss {
+        overflow: hidden;
+    }
+
+    /* Chapter title – single line */
+    .result-cardss h3 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Status text – single line */
+    .result-cardss .status {
+        white-space: nowrap;
+    }
+
+    /* Marks text – single line */
+    .result-cardss .marks {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Retry button – no wrap */
+    .result-cardss button {
+        white-space: nowrap;
+    }
+
+    /* Optional: keep status + retry in one line */
+    .result-cardss .status,
+    .result-cardss button {
+        display: inline-flex;
+        align-items: center;
+        font-size: 8px;
+    }
+
+    /* ===============================
+    FINAL RESULT LEFT–RIGHT FIX
+    =============================== */
+
+    /* =====================================
+    FINAL RESULT COLOR – GREEN / RED
+    ===================================== */
+
+    /* Layout fix (left-right) */
+    .bc-traning-right .final-result .lineside {
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    /* Title alignment */
+    .bc-traning-right .final-result .lineside h2 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    /* Image stays right */
+    .bc-traning-right .final-result .lineside img {
+        width: 192px;
+        flex-shrink: 0;
+    }
+
+    /* ========= RESULT COLOR LOGIC ========= */
+
+    /* QUALIFIED → GREEN */
+    .bc-traning-right .final-result .green-text {
+        color: #2db463 !important;
+        font-weight: 700;
+    }
+
+    /* DISQUALIFIED → RED */
+    .bc-traning-right .final-result .red-text {
+        color: #e50200 !important;
+        font-weight: 700;
+    }
+
+    .result-message {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+
+    @media (max-width: 1207px) {
+        .profile button {
+            padding: 10px 15px;
+            height: auto;
+            font-weight: 400;
+        }
+
+        .profile .profile-menu .profile-box {
+            padding: 10px 15px;
+            height: auto;
+            font-weight: 400;
+        }
+    }
+
+    @media (max-width: 1299px) {
+        .profile button {
+            padding: 10px 10px;
+        }
+
+        .profile .profile-menu .profile-box h2 {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 140px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .profile button {
+            padding: 10px 15px;
+            height: auto;
+            font-weight: 400;
+            width: 100%;
+            margin-top: 8px;
+            margin-left: 0;
+        }
+
+        .profile {
+            display: inline-block;
+            align-items: inherit;
+            justify-content: inherit;
+        }
+
+        .profile .profile-menu .profile-box {
+            padding: 10px 15px;
+            height: auto;
+            font-weight: 400;
+            width: 100%;
+            margin-left: 0;
+            margin-top: 8px;
+        }
+
+        .main .btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 14px;
+            font-size: 8px;
+            cursor: pointer;
+        }
+
+        .main .show-me-chapter .chapter-box h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: -10px 0px 10px;
+        }
+
+        .main .course-card .card-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .main .course-card .card-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 6px 0px;
+        }
+
+        .main .show-me-chapter .chapter-box .radios span {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        video {
+            height: auto;
+        }
+
+        .main .header-tops .profiles {
+            justify-content: space-between;
+        }
+
+        .main .header-tops .school {
+            margin-bottom: 10px;
+        }
+
+        .main .course-card .chapter-list h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .main .course-card .bc-traning-right .final-result p {
+            font-size: 14px;
+            font-weight: 500;
+            margin: 5px 0px 15px !important;
+            text-align: left;
+        }
+
+        .main .course-card .bc-traning-right .final-result p br {
+            display: none;
+        }
+
+        .main .course-card .bc-traning-right .final-result h2 {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-top {
+            padding: 30px 0px;
+        }
+
+        .main {
+            padding: 15px 0px;
+        }
+
+        .main .course-card .bc-traning-right {
+            padding: 20px 15px 20px;
+            min-height: 580px;
+            margin-top: 15px;
+        }
+
+        .main .school .header-text h1 {
+            font-size: 16px;
+        }
+
+    }

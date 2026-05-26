@@ -1,0 +1,136 @@
+<div class="main">
+    <header class="header-top">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="school">
+                        <div class="header-logo">
+                            <img src="images/logo.png" class="img-fluid">
+                        </div>
+                        <div class="header-text">
+                            <!-- <h1>IIBF BC Training - Chapter: {{ chapterId }}</h1> -->
+                            <h1>IIBF BC Training - Final Exam</h1>
+                            <span class="date-times">{{ currentDateTime | date: 'MMMM d, y | h:mm:ss a' }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="profile">
+                        <div class="profile-menu">
+                            <a class="profile-box">
+                                <h2>
+                                    <b><img src="images/pic.png" class="img-fluid"></b>
+                                    {{ username }}
+                                </h2>
+                            </a>
+                            <div class="openmenu">
+                                <!-- <span>
+                                    <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+                                </span> -->
+                                <span>
+                                    <h2 (click)="router.navigate(['/'])"><b><img src="images/logout.png"
+                                                class="img-fluid"></b>Log Out</h2>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <!---------Header-end--------------->
+
+    <!-- 🔐 Face Verification Section -->
+    <div class="verification-wrapper" *ngIf="!isVerified">
+        <div class="verification-box text-center">
+            <h3>Face Verification Required</h3>
+            <p>Please look at the camera to continue your assessment</p>
+
+            <video id="verifyVideo" autoplay muted playsinline width="320" height="240" class="camera-box">
+            </video>
+
+            <p class="text-muted mt-2">Verifying your identity...</p>
+        </div>
+    </div>
+
+    <!-- ✅ Assessment (only after verification) -->
+    <section class="padd40" *ngIf="!loading && questions.length > 0 && isVerified">
+        ...
+    </section>
+
+    <!---------assessment-section-start------->
+
+    <section class="padd40" *ngIf="!loading && finalExamQuestions.length > 0 && isVerified">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <div class="row mt-4">
+                        <div class="col-lg-6">
+                            <div class="assignment-header">
+                                <button class="btn-arrow" (click)="goBack()">
+                                    <i class="bi bi-arrow-left"></i>
+                                </button>
+                                <!-- <h2>Section {{ chapterId }} : Topic: BC Training Assessment</h2> -->
+                                <h2>BC Training Exam</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 text-end">
+                            <span class="timers">
+                                <img src="images/timer.png" alt="timer" />
+                                <b>{{ minutes < 10 ? '0' + minutes : minutes }}:{{ seconds < 10 ? '0' + seconds :
+                                        seconds }}</b>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div *ngFor="let q of finalExamQuestions; let i = index; trackBy: trackByQuest"
+                        [attr.data-qid]="q.question_id" class="assignment-box">
+
+                        <div class="assignment-text">
+                            <h3>Q{{ i + 1 }}. {{ q.question }}</h3>
+                        </div>
+
+                        <ul>
+                            <li *ngFor="let opt of q.options; let optIndex = index">
+
+                                <input type="radio" [id]="'q' + q.question_id + '_' + optIndex"
+                                    [name]="'q' + q.chapter + '_' + q.question_id" [value]="optIndex"
+                                    [(ngModel)]="finalSelectedAnswers[getQuestionKey(q)]"
+                                    [ngModelOptions]="{ standalone: true }" [disabled]="finalScore !== null" />
+                                <label [for]="'q' + q.question_id + '_' + optIndex" [ngClass]="{'correct-answer': finalScore !== null &&
+                                       finalFeedback[q.question_id] === true &&
+                                       finalSelectedAnswers[q.question_id] === optIndex,'wrong-answer': finalScore !== null &&
+                                     finalFeedback[q.question_id] === false &&
+                                     finalSelectedAnswers[q.question_id] === optIndex}">
+                                    {{ opt }}
+                                </label>
+                            </li>
+                        </ul>
+
+                    </div>
+                    <div class="text-end mt-4">
+                        <button class="btn-submit" (click)="submitFinalExam()"
+                            [disabled]="loading || finalScore !== null">
+                            Submit
+                        </button>
+                    </div>
+
+                    <!-- <div *ngIf="finalScore !== null" class="result-box text-center mt-4">
+                        <h3>Your Score: {{ finalScore }} / {{ finalExamQuestions.length }}</h3>
+                        <h4>{{ resultMessage }}</h4>
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading/Error -->
+    <div class="loading text-center mt-5" *ngIf="loading">Loading questions...</div>
+    <div class="error text-center text-danger mt-5" *ngIf="errorMsg">{{ errorMsg }}</div>
+    <!---------assessment-section-end------->
+</div>

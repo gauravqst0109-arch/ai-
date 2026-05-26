@@ -1,3 +1,38 @@
 import { Routes } from '@angular/router';
+import { Login } from './login/login';
+import { Header } from './header/header';
+import { Chapterplay } from './chapterplay/chapterplay';
+import { ChapterComponent } from './chapter/chapter';
+import { Assessment } from './assessment/assessment';
+import { Pass } from './pass/pass';
+import { Fail } from './fail/fail';
+import { Chapterhindi } from './chapterhindi/chapterhindi';
+import { Chapterplayhindi } from './chapterplayhindi/chapterplayhindi';
+import { Signup } from './signup/signup';
+import { Signupotp } from './signupotp/signupotp';
+import { Getotp } from './getotp/getotp';
+import { Payments } from './payments/payments';
+import { Selfassessmentreport } from './selfassessmentreport/selfassessmentreport';
+import { FinalUserExam } from './final-user-exam/final-user-exam';
+import { Register } from './register/register';
+import { Paymentconfirm } from './paymentconfirm/paymentconfirm';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    { path: '', component: Login },
+    { path: 'header', component: Header },
+    { path: 'chapter', component: ChapterComponent },
+    { path: 'chapterplay', component: Chapterplay },
+    { path: 'assessment', component: Assessment },
+    { path: 'pass', component: Pass },
+    { path: 'fail', component: Fail },
+    { path: 'chapterhindi', component: Chapterhindi },
+    { path: 'chapterplayhindi', component: Chapterplayhindi },
+    { path: 'signup', component: Signup },
+    { path: 'signupotp', component: Signupotp },
+    { path: 'register', component: Register },
+    { path: 'getotp', component: Getotp },
+    { path: 'paymentconfirm', component: Paymentconfirm },
+    { path: 'payments', component: Payments },
+    { path: 'selfassessmentreport', component: Selfassessmentreport },
+    { path: 'finalexam', component: FinalUserExam }
+];

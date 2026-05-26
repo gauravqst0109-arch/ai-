@@ -1,0 +1,60 @@
+<section class="login-bg">
+    <img src="images/one.jpg" class="img-back img-fluid">
+    <div class="login-logo">
+        <a href="#"><img src="images/logo2.png" class="img-fluid"></a>
+    </div>
+
+    <div class="login-wrapper">
+        <div class="ipem-logo">
+            <a href="#"><img src="images/ai-campuz-blue.png" class="img-fluid"></a>
+        </div>
+        <h1>Enter Otp</h1>
+        <p class="subtitle">
+            Type the code which we have sent you on your<br />
+            mobile number {{ maskedMobile }}
+        </p>
+        <div class="otp-boxes">
+            <input #otpInput type="text" class="form-control login-input" maxlength="1" inputmode="numeric"
+                pattern="[0-9]*" autocomplete="one-time-code" (input)="onOtpInput($event, 0)"
+                (keydown)="onOtpKeyDown($event, 0)">
+
+            <input #otpInput type="text" class="form-control login-input" maxlength="1" inputmode="numeric"
+                pattern="[0-9]*" autocomplete="one-time-code" (input)="onOtpInput($event, 1)"
+                (keydown)="onOtpKeyDown($event, 1)">
+
+            <input #otpInput type="text" class="form-control login-input" maxlength="1" inputmode="numeric"
+                pattern="[0-9]*" autocomplete="one-time-code" (input)="onOtpInput($event, 2)"
+                (keydown)="onOtpKeyDown($event, 2)">
+
+            <input #otpInput type="text" class="form-control login-input" maxlength="1" inputmode="numeric"
+                pattern="[0-9]*" autocomplete="one-time-code" (input)="onOtpInput($event, 3)"
+                (keydown)="onOtpKeyDown($event, 3)">
+
+            <input #otpInput type="text" class="form-control login-input" maxlength="1" inputmode="numeric"
+                pattern="[0-9]*" autocomplete="one-time-code" (input)="onOtpInput($event, 4)"
+                (keydown)="onOtpKeyDown($event, 4)">
+
+            <input #otpInput type="text" class="form-control login-input" maxlength="1" inputmode="numeric"
+                pattern="[0-9]*" autocomplete="one-time-code" (input)="onOtpInput($event, 5)"
+                (keydown)="onOtpKeyDown($event, 5)">
+        </div>
+        <p class="error-text text-center" *ngIf="otpError">
+            {{ otpError }}
+        </p>
+        <div class="timer">
+            <h1>{{ '00:' + (timer < 10 ? '0' + timer : timer) }}</h1>
+                    <h6 class="resend-link" [class.disabled]="!resendEnabled" (click)="resendEnabled && resendOtp()">
+                        Send Again
+                    </h6>
+        </div>
+        <!-- <button class="otp-btn" (click)="register()">Verify OTP</button> -->
+        <button class="otp-btn" (click)="register()">
+            Verify OTP
+        </button>
+    </div>
+    <div class="Know-more">
+        <a>Know more about Us</a>
+        <a>Eligibility Criteria</a>
+        <a>Contact Us</a>
+    </div>
+</section>

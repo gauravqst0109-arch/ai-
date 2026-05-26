@@ -1,0 +1,173 @@
+// /*----------Login-css-start--------------------*/
+// .login-bg {
+//     // background: #3E36B0;
+//     // background-image: url(/images/one.jpg);
+//     // background-size: cover;
+//     // background-attachment: fixed;
+//     // background-position: center;
+//     // display: flex;
+//     // flex-direction: column;
+//     // align-items: flex-start;
+//     // justify-content: center;
+//     height: 100vh;
+//     position: relative;
+// }
+
+// .img-back {
+//     width: 100%;
+//     height: 100vh;
+//     object-fit: cover;
+// }
+
+// .login-logo {
+//     padding: 30px 0px 30px 30px;
+//     width: 190px;
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     z-index: 9999;
+// }
+// .login-wrapper {
+//     background-color: #3E36B0;
+//     width: 100%;
+//     max-width: 500px;
+//     padding: 30px 20px;
+//     text-align: center;
+//     border-radius: 15px;
+//     color: #fff;
+//     position: absolute;
+//     top: 50%;
+//     right: 0%;
+//     transform: translate(-50%, -30%);
+// }
+
+// a img {
+//     display: inline-block;
+// }
+// .ipem-logo {
+//     background: #28288D;
+//     width: 120px;
+//     border-radius: 50%;
+//     margin: 0 auto;
+//     border: 2px solid #202172;
+//     overflow: hidden;
+// }
+
+// h1 {
+//     margin-bottom: 5px;
+//     font-size: 28px;
+// }
+
+// h1 span {
+//     font-weight: 600;
+// }
+
+// .subtitle {
+//     margin-bottom: 30px;
+//     color: #fff;
+//     text-align: center;
+// }
+
+// .input-box {
+//     display: flex;
+//     align-items: center;
+//     background: #fff;
+//     border-radius: 12px;
+//     padding: 14px;
+//     margin-bottom: 100px;
+// }
+
+// .country {
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     color: #333;
+//     padding-right: 10px;
+//     border-right: 1px solid #ddd;
+// }
+
+// .value-select {
+//     border: none;
+//     outline: none;
+//     font-size: 16px;
+//     cursor: pointer;
+// }
+
+// .country img {
+//     width: 20px;
+// }
+
+// .arrow {
+//     width: 6px;
+//     height: 6px;
+//     border-right: 2px solid #555;
+//     border-bottom: 2px solid #555;
+//     transform: rotate(45deg);
+//     margin-left: 4px;
+// }
+
+// .input-box input {
+//     border: none;
+//     outline: none;
+//     padding-left: 12px;
+//     width: 100%;
+//     font-size: 16px;
+// }
+
+// .otp-btn {
+//     width: 100%;
+//     padding: 16px;
+//     font-size: 18px;
+//     border: none;
+//     border-radius: 14px;
+//     background: #fff;
+//     color: #4b43b6;
+//     font-weight: 600;
+//     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+//     cursor: pointer;
+//     box-shadow: inset 0 0px 5px 5px rgba(0, 0, 0, 0.25);
+// }
+
+// .terms,
+// .signup {
+//     margin-top: 20px;
+//     font-size: 16px;
+//     color: #fff;
+//     text-align: center;
+// }
+
+// .terms a,
+// .signup a {
+//     color: #fff;
+//     font-weight: 500;
+//     text-decoration: underline;
+// }
+// .Know-more {
+//     display: flex;
+//     justify-content: center;
+//     gap: 2rem;
+//     color: #fff;
+//     font-weight: 500;
+//     position: absolute;
+//     bottom: 10px;
+//     transform: translateX(-50%);
+//     left: 50%;
+// }
+
+// .Know-more a {
+//     text-decoration: none;
+//     color: #fff;
+//     cursor: pointer;
+//     text-shadow: 0px 3px 5px #000;   
+
+// }
+
+.error {
+    color: #e50200;
+    font-size: 12px;
+    margin-top: 6px;
+    display: block;
+}
+
+
+

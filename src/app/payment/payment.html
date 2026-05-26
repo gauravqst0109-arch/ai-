@@ -1,0 +1,102 @@
+<div class="main">
+    <header class="header-top">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="school">
+                        <button class="btn-arrow" (click)="backToChapters()">
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                        <div class="header-logo">
+                            <a><img src="images/logo.png" class="img-fluid"></a>
+                        </div>
+                        <div class="header-text">
+                            <h1>Payment</h1>
+                            <span class="date-times"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-12">
+                    <div class="profile">
+                        <button>Download Certificate</button>
+                        <button class="text-color">Register for Exam</button>
+                        <button class="blue">Self Assessment Report</button>
+                        <button class="blue">Payments</button>
+
+                        <div class="profile-menu">
+                            <a class="profile-box">
+                                <h2>
+                                    <b><img src="images/pic.png" class="img-fluid"></b>
+                                    {{ username }}
+                                </h2>
+                            </a>
+                            <div class="openmenu">
+                                <span>
+                                    <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+                                </span>
+                                <span>
+                                    <h2><b><img src="images/logout.png" class="img-fluid"></b>Log Out</h2>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <!---------Header-end--------------->
+
+    <section class="show-me-chapter">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="chapter-box">
+                        <h2>IIBF BC Training - Basic Course</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="course-card">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="cards">
+                                    <div class="card-image">
+                                        <img src="images/basic-text.png" class="img-fluid" />
+                                        <!-- <div class="overlay-text">IIBF BC Training<br />Basic Course</div> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card-content">
+                                    <h3>IIBF BC Training - Basic Course</h3>
+                                    <p>
+                                        After going through this course, the readers would be able to understand.
+                                    </p>
+                                    <ul>
+                                        <li>The need for a bank</li>
+                                        <li>The meaning of a bank</li>
+                                        <li>The types of banks and the credit institutions functioning in India</li>
+                                        <li>Various functions performed by banks</li>
+                                        <li>The recent trends in the Indian banking sector</li>
+
+                                    </ul>
+
+                                </div>
+                            </div>
+                            <div class="col-lg-2 text-center">
+                                <img src="images/qrcode.png" class="qrcode" />
+                                <div class="price">Rs. 10,000</div>
+                                <button class="buy-btn" (click)="backToChapters()">Scan & Pay</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>

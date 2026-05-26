@@ -1,0 +1,232 @@
+<div class="main">
+    <header class="header-top">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="school">
+                        <button class="btn-arrow" (click)="backToChapters()">
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                        <div class="header-logo" (click)="router.navigate(['/'])">
+                            <a><img src="images/logo.png" class="img-fluid"></a>
+                        </div>
+                        <div class="header-text">
+                            <h1>Self Assessment Report</h1>
+                            <span class="date-times">{{ currentDateTime | date: 'MMMM d, y | h:mm:ss a' }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 col-md-8 col-sm-12">
+                    <div class="profile">
+                        <button disabled class="border ">Download Certificate</button>
+                        <button class="text-color">Register for Exam</button>
+
+                        <div class="profile-menu">
+                            <a class="profile-box">
+                                <h2>
+                                    <b><img src="images/pic.png" class="img-fluid"></b>
+                                    {{ username }}
+                                </h2>
+                            </a>
+                            <div class="openmenu">
+                                <span>
+                                    <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+                                </span>
+                                <span>
+                                    <h2 (click)="router.navigate(['/'])"><b><img src="images/logout.png"
+                                                class="img-fluid"></b>Log Out</h2>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <!---------Header-end--------------->
+    <section class="show-me-chapter">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="chapter-box">
+                        <h2>IIBF BC Training - Basic Course</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="course-card">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-4 col-sm-12">
+                                <div class="cards">
+                                    <div class="card-image">
+                                        <img src="images/basic-text.png" class="img-fluid" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="card-content">
+                                    <h3>IIBF BC Training</h3>
+                                    <h4>Course Type - Basic Course</h4>
+                                    <p>
+                                        Indian Banking System has seen many developments in the last<br /> two
+                                        centuries. Till
+                                        the year 1955, most of the commercial banks <br />were privately owned joint
+                                        stock
+                                        companies, controlled by industrial <br />houses, businessmen and royal
+                                        families.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="cards">
+                                    <div class="card-image">
+                                        <img src="images/fail.png" class="img-fluid" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row align-set">
+                            <div class="col-lg-6">
+                                <div class="chapter-list">
+                                    <h2>Chapters List</h2>
+                                    <table class="table ">
+                                        <!-- <thead>
+                                            <tr>
+                                                <th scope="col"></th>
+                                                <th scope="col"></th>
+                                                <th scope="col"></th>
+                                                <th scope="col"></th>
+                                            </tr>
+                                        </thead> -->
+                                        <tbody>
+                                            <tr>
+                                                <td>Chapter 1:</td>
+
+                                                <!-- Percentage -->
+                                                <td>
+                                                    Marks obtained:
+                                                    <span *ngIf="chapters[0].attempted">{{ chapters[0].percentage
+                                                        }}%</span>
+                                                    <span *ngIf="!chapters[0].attempted">--</span>
+                                                </td>
+
+                                                <!-- PASS / FAIL color -->
+                                                <td [class.pass-green]="chapters[0].result === 'Qualified'"
+                                                    [class.pass-fail]="chapters[0].result === 'Disqualified'">
+                                                    {{ chapters[0].result }}
+                                                </td>
+
+                                                <!-- Attempt Again button -->
+                                                <td>
+                                                    <a *ngIf="chapters[0].result === 'Disqualified'"
+                                                        (click)="backToChapters()" class="click-here">
+                                                        Attempt Again
+                                                    </a>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Chapter 2:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="fail">NA</td>
+                                                <!-- <td class="pass-fail"><a (click)="backToChapters()"
+                                                        class="click-here">Attempt Again</a></td> -->
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 3:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 4:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 5:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="fail">NA</td>
+                                                <!-- <td class="pass-fail"><a (click)="backToChapters()"
+                                                        class="click-here">Attempt Again</a></td> -->
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 6:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 7:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 8:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="fail">NA</td>
+                                                <!-- <td class="pass-fail"><a (click)="backToChapters()"
+                                                        class="click-here">Attempt Again</a></td> -->
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 9:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 10:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chapter 11:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                            <tr>
+
+                                                <td>Chapter 12:</td>
+                                                <td>Not Attempted</td>
+                                                <td class="pass-green">NA</td>
+                                                <td class="pass-fail"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="final-result">
+                                    <h2>
+                                        Final Result:
+                                        <span [ngClass]="chapters[0].result === 'PASS' ? 'green-text' : 'red-text'">
+                                            {{ chapters[0].result }}
+                                        </span>
+                                    </h2>
+                                    <p>
+                                        You are not eligible to Register for the Online<br /> Examination Applications
+                                        for
+                                        IIBF BC/BF examination
+                                    </p>
+
+                                    <a (click)="backToChapters()" class="click-here">Attempt Again</a>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>

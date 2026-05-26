@@ -1,0 +1,194 @@
+<header class="header-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="school">
+                    <div class="header-logowhite">
+                        <a><img src="images/logowhite.png" class="img-fluid"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-8 col-sm-12">
+                <div class="profile">
+                    <div class="profile-menu">
+                        <a class="profile-box">
+                            <h2>
+                                <b><img src="images/pic.png" class="img-fluid"></b>
+                                {{ username }}
+                            </h2>
+                        </a>
+                        <div class="openmenu">
+                            <!-- <span>
+                                <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+                            </span> -->
+                            <span>
+                                <h2 (click)="router.navigate(['/'])">
+                                    <b><img src="images/logout.png" class="img-fluid"></b>Log Out
+                                </h2>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="main">
+    <header class="header-tops">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="school">
+                        <div class="header-logo">
+                            <button class="btn-arrow" (click)="goBack()">
+                                <a><img src="images/leftarrow.png" class="img-fluid"></a>
+                            </button>
+                        </div>
+                        <div class="header-text">
+                            <!-- <h1>IIBF BC Training - Chapter {{ chapterId }}</h1> -->
+                            <h1>
+                                {{ headerText[lang].title }} -
+                                {{ headerText[lang].chapter }} {{ chapterId }}
+                            </h1>
+                            <span class="date-times">{{ currentDateTime | date:'MMMM d, y | h:mm:ss a' }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 text-end">
+                    <span class="timers">
+                        <img src="images/timer.png" alt="timer" />
+                        <b>{{ minutes < 10 ? '0' + minutes : minutes }}: {{ seconds < 10 ? '0' + seconds : seconds
+                                }}</b>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🔐 FACE VERIFICATION -->
+    <div class="verification-wrapper" *ngIf="!isVerified">
+        <div class="verification-box text-center">
+            <!-- <h3>Face Verification Required</h3>
+            <p>Please look at the camera to continue your assessment</p> -->
+            <h3>{{ headerText[lang].faceVerifyTitle }}</h3>
+            <p>{{ headerText[lang].faceVerifyDesc }}</p>
+            <video id="verifyVideo" autoplay muted playsinline width="320" height="240" class="camera-box"></video>
+            <p class="text-muted mt-2">Verifying your identity...</p>
+        </div>
+    </div>
+
+    <!-- ✅ ASSESSMENT -->
+    <section class="padd40" *ngIf="!loading && questions.length > 0 && isVerified">
+        <div class="container-fluid">
+            <div class="assignment-header">
+                <!-- <h2>Section {{ chapterId }} : Topic - BC Training Assessment</h2> -->
+                <h2>
+                    {{ headerText[lang].section }} {{ chapterId }} :
+                    {{ headerText[lang].topic }}
+                </h2>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="assignment-box">
+                        <div class="assignment-text">
+                            <h3>
+                                Q{{ currentIndex + 1 }}. {{ questions[currentIndex]?.question }}
+                            </h3>
+                        </div>
+
+                        <!-- OPTIONS -->
+                        <ul>
+                            <li *ngFor="let opt of questions[currentIndex]?.options; let optIndex = index">
+                                <label class="custom-radio">
+                                    <input type="radio" name="q{{questions[currentIndex].question_id}}"
+                                        [value]="optIndex"
+                                        [(ngModel)]="selectedAnswers[questions[currentIndex].question_id]"
+                                        (change)="selectAnswer(questions[currentIndex].question_id, optIndex)">
+                                    {{ opt }}
+                                    <span class="checkmark"></span>
+                                </label>
+                            </li>
+                        </ul>
+                        <!-- NAVIGATION BUTTONS -->
+                        <div class="nav-buttons">
+                            <button class="btn prev" (click)="prevQuestion()" [disabled]="currentIndex === 0">
+                                <span class="icon"><img src="images/left.png" class="img-fluid" /></span>
+                                {{ headerText[lang].previous }}
+                            </button>
+
+                            <button class="btn next" (click)="nextQuestion()"
+                                [disabled]="currentIndex === questions.length - 1">
+                                {{ headerText[lang].next }}
+                                <span class="icon"><img src="images/right.png" class="img-fluid" /></span>
+                            </button>
+
+                            <button class="btn next" *ngIf="currentIndex === questions.length - 1"
+                                (click)="submitAnswers()" [disabled]="loading || score !== null">
+                                {{ headerText[lang].submit }}
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- SCORE DISPLAY AFTER SUBMIT -->
+                    <!-- <div *ngIf="score !== null" class="result-box text-center mt-4">
+                        <h3>Your Score: {{ score }} / {{ questions.length }}</h3>
+                        <h4>{{ resultMessage }}</h4>
+                    </div> -->
+                </div>
+
+                <!-- QUESTION STATUS & CAMERA -->
+                <div class="col-lg-3">
+                    <div class="grey-bg">
+                        <div class="question-grid">
+                            <span *ngFor="let q of questions; let i = index" class="q" [ngClass]="{
+                    'active': getQuestionStatus(i) === 'active',
+                    'completed': getQuestionStatus(i) === 'completed',
+                    'skipped': getQuestionStatus(i) === 'skipped',
+                    'not-visited': getQuestionStatus(i) === 'not-visited'
+                  }" (click)="currentIndex = i">
+                                {{ i + 1 }}
+                            </span>
+                        </div>
+                        <div class="status-wrapper">
+                            <label class="status completeds">
+                                <input type="radio" name="status" checked>
+                                <span></span>
+                                <p>{{ headerText[lang].completed }}</p>
+                            </label>
+
+                            <label class="status actives">
+                                <input type="radio" name="status">
+                                <span></span>
+                                <p>{{ headerText[lang].active }}</p>
+                            </label>
+
+                            <label class="status not-visiteds">
+                                <input type="radio" name="status">
+                                <span></span>
+                                <p>{{ headerText[lang].notVisited }}</p>
+                            </label>
+
+                            <label class="status skippeds">
+                                <input type="radio" name="status">
+                                <span></span>
+                                <p>{{ headerText[lang].skipped }}</p>
+                            </label>
+                        </div>
+                        <hr class="border-fix">
+                        <div class="camera">
+                            <h2>Camera</h2>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="loading text-center mt-5" *ngIf="loading">Loading questions...</div>
+    <div class="error text-center text-danger mt-5" *ngIf="errorMsg">{{ errorMsg }}</div>
+</div>

@@ -1,0 +1,49 @@
+<section class="login-bg">
+    <img src="images/one.jpg" class="img-back img-fluid">
+    <div class="login-logo">
+        <a href="#"><img src="images/logo2.png" class="img-fluid"></a>
+    </div>
+    <div class="login-wrapper">
+        <div class="ipem-logo">
+            <a href="#"><img src="images/ai-campuz-blue.png" class="img-fluid"></a>
+        </div>
+        <h1>Welcome to <span>AiCampuz</span></h1>
+        <p class="subtitle">Enter mobile number to Login / Sign up</p>
+
+        <!-- MOBILE NUMBER INPUT -->
+        <div class="input-box">
+            <div class="country">
+                <img src="images/indiaflags.png" alt="flag">
+                <select class="value-select">
+                    <option value="+91">+91</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Enter Mobile Number" [(ngModel)]="mobileNumber" name="mobileNumber"
+                maxlength="10" (keypress)="allowOnlyNumbers($event)" #mobileRef="ngModel" maxlength="10" required
+                pattern="^[6-9][0-9]{9}$">
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <p class="text-danger" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+        <!-- <button class="otp-btn" (click)="sendOtp()">Get OTP</button> -->
+        <button class="otp-btn" (click)="sendOtp()" [disabled]="isSendingOtp">
+            {{ isSendingOtp ? 'Sending OTP...' : 'Get OTP' }}
+        </button>
+
+        <p class="terms">By logging in or signing up, you agree to our <br><br>
+            <a href="#">Terms of Use</a> & <a href="#">Privacy Policy</a>
+        </p>
+        <!-- <p class="signup">
+            Don't have an account? <a class="underline" (click)="signup()">Sign Up</a>
+        </p> -->
+    </div>
+    <div class="Know-more">
+        <a href="images/User Manual AI-Campur.pdf" target="_blank" rel="noopener noreferrer">
+            User Guide
+        </a>
+        <a>Know more about Us</a>
+        <a>Eligibility Criteria</a>
+        <a>Contact Us</a>
+    </div>
+</section>

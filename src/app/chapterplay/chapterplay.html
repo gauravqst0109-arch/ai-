@@ -1,0 +1,1089 @@
+<header class="header-top">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <div class="school">
+          <div class="header-logowhite">
+            <a><img src="images/logowhite.png" class="img-fluid"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8 col-md-8 col-sm-12">
+        <div class="profile">
+          <button class="border">Download Certificate</button>
+          <button class="text-color" [class.disabled-btn]="!canAccessExam" (click)="onRegisterForExamClick()">
+            Register for Exam
+          </button>
+          <button class="blue" (click)="openSelfAssessmentReport()">
+            Self Assessment Report
+          </button>
+          <div class="profile-menu">
+            <a class="profile-box">
+              <h2>
+                <b><img src="images/pic.png" class="img-fluid"></b>
+                {{ username }}
+              </h2>
+            </a>
+            <div class="openmenu">
+              <!-- <span>
+                <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+              </span> -->
+              <span>
+                <h2 (click)="router.navigate(['/'])"><b><img src="images/logout.png" class="img-fluid"></b>Log Out</h2>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+<div class="main">
+  <header class="header-tops">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12">
+          <div class="school">
+            <div class="header-logo">
+              <button class="btn-arrow">
+                <a><img src="images/leftarrow.png" class="img-fluid" (click)="backToChapters()"></a>
+              </button>
+            </div>
+            <div class="header-text">
+              <!-- <h1>IIBF BC Training - Basic Course</h1> -->
+              <span class="date-times">{{ currentDateTime | date: 'MMMM d, y | h:mm:ss a' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6 col-sm-12">
+          <div class="profiles">
+            <button class="bg-blue300" [class.disabled-btn]="!isRegistered"
+              (click)="isRegistered ? toggleBox() : showRegistrationWarning()">
+              <img src="images/aichat.png" class="img-fluid" />Ask Me
+            </button>
+            <button class="take-self-btn" [class.disabled-btn]="!isRegistered || videoProgress < 100"
+              (click)="handleSelfAssessmentClick()">
+              Take Self Assessment Test
+            </button>
+          </div>
+        </div>
+        <!-- CAMERA PREVIEW -->
+        <div class="camera-box" *ngIf="isRegistered">
+          <video #camera autoplay muted playsinline></video>
+          <div class="warning" *ngIf="showWarning">
+            ⚠️ User not detected. Please come back!
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!---------chapter-play-start------->
+  <section class="chapter-play-bg">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-9">
+          <div class="chapter-play-box">
+
+            <!-- ✅ Local video player -->
+            <video *ngIf="isLocalVideo" #videoPlayer width="100%" height="500" autoplay muted controls
+              controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false"
+              (timeupdate)="onLocalVideoProgress(videoPlayer)" (ended)="onLocalVideoEnd()" [src]="safeVideoUrl">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="row mt-2">
+            <div class="col-lg-12">
+              <h3 class="blue">Overview</h3>
+
+              <div class="progress mt-2" *ngIf="chapterId <= 12">
+                <div class="progress-bar" [style.width.%]="videoProgress" role="progressbar"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="video-text" [ngSwitch]="chapterId">
+
+                <!-- ================= CHAPTER 1 ================= -->
+                <ng-container *ngSwitchCase="1">
+                  <div *ngIf="!selectedSectionId || selectedSectionId === 1">
+                    <h4>KYC Training Module | Swift KYC Portal & CenterFirst Portal – Onboarding &
+                      Verification Process</h4>
+                    <!-- Section 1 -->
+                    <h5 class="mb-3">
+                      📝 Description:
+                    </h5>
+
+                    <p>
+                      This KYC Training Module provides a complete step-by-step guide for onboarding
+                      and verifying Merchants, Distributors, Super Distributors, and Sales Officers
+                      using the Swift KYC Portal, Swift Backend Portal, and CenterFirst Portal.
+                    </p>
+
+                    <h6 class="fw-bold mt-4 mb-3">
+                      What's covered in this video:
+                    </h6>
+
+                    <div class="training-points">
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Swift KYC Portal – Onboarding
+                        </h6>
+
+                        <ul class="bullets">
+                          <li>
+                            Required documents for Merchant onboarding (Aadhaar, PAN, Signature,
+                            Photograph, Bank Details, Visit Photo)
+                          </li>
+
+                          <li>
+                            Step-by-step user creation, template mapping, and merchant activation
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Swift KYC Portal – KYC Verification
+                        </h6>
+
+                        <ul>
+                          <li>
+                            Verifying KYC details for Merchant / Distributor / Super Distributor /
+                            Sales Officer
+                          </li>
+
+                          <li>
+                            Uploading and approving KYC documents and V-KYC documents
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Swift Backend Portal – Details Editing & Updating
+                        </h6>
+
+                        <ul>
+                          <li>
+                            Editing merchant/distributor details, commission setup (DMT & AEPS)
+                          </li>
+
+                          <li>
+                            Mapping changes for Super Distributor, Distributor, and ASM
+                          </li>
+
+                          <li>
+                            Downloading onboarding reports
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-3">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 CenterFirst Portal – Credopay MATM/POS Device Activation
+                        </h6>
+
+                        <ul>
+                          <li>
+                            Required documents for Credopay activation
+                          </li>
+
+                          <li>
+                            Creating Merchant ID (MID) and filling all info sections
+                          </li>
+
+                          <li>
+                            Merchant & Terminal activation (TAT: 24–48 hours)
+                          </li>
+                        </ul>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!-- Section 2 -->
+                  <div *ngIf="selectedSectionId === 2">
+                    <h4>Section 2: Structure of Indian Banking and Types of Banks</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.</p>
+                    <p></p>
+                  </div>
+
+                  <!-- Section 3 -->
+                  <div *ngIf="selectedSectionId === 3">
+                    <h4>Section 3: Structure of Indian Banking and Types of Banks</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.</p>
+                  </div>
+
+                  <!-- Section 4 -->
+                  <div *ngIf="selectedSectionId === 4">
+                    <h4>Section 4: Structure of Indian Banking and Types of Banks</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.</p>
+                  </div>
+
+                  <!-- Section 5 -->
+                  <div *ngIf="selectedSectionId === 5">
+                    <h4>Section 5: Structure of Indian Banking and Types of Banks</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.</p>
+                  </div>
+                </ng-container>
+
+                <!-- ================= CHAPTER 2 ================= -->
+
+                <ng-container *ngSwitchCase="2">
+                  <!-- Section 1 (default main content) -->
+                  <div *ngIf="!selectedSectionId || selectedSectionId === 1">
+                    <h4>Help Desk Training Module | Swift Backend Portal Operations, Transaction Support &
+                      Helpdesk Fundamentals</h4>
+                    <!-- Section 1 -->
+                    <h5 class="mb-3">
+                      📝 Description:
+                    </h5>
+
+                    <p>
+                      This Help Desk Training Module is a complete guide for support agents working
+                      on the Swift Backend Portal, covering transaction monitoring, query resolution,
+                      cash-in management, and essential helpdesk concepts for Merchants and Distributors.
+                    </p>
+
+                    <h6 class="fw-bold mt-4 mb-3">
+                      What's covered in this video:
+                    </h6>
+
+                    <div class="training-points">
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Helpdesk Fundamentals
+                        </h6>
+
+                        <ul>
+                          <li>
+                            What is a Helpdesk and its role as Single Point of Contact (SPOC)
+                          </li>
+
+                          <li>
+                            Key terms: Ticket, SLA, TAT, FCR, Escalation, KPI, CSAT, Shrinkage & Attrition
+                          </li>
+
+                          <li>
+                            Support levels explained — L1 (Basic), L2 (Technical), L3 (Expert/Developer)
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Swift Backend Portal – Transaction Support
+                        </h6>
+
+                        <ul>
+                          <li>
+                            Monitoring DMT, BBPS, PG, QR Code, Credit Card, CMS & AMW transactions
+                          </li>
+
+                          <li>
+                            Checking IMPS status — which banks are up or down
+                          </li>
+
+                          <li>
+                            Updating and verifying transaction statuses
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Reports & Utilities
+                        </h6>
+
+                        <ul>
+                          <li>
+                            Beneficiary account search, merchant details, IMPS transaction updates
+                          </li>
+
+                          <li>
+                            PG Activation, Re-Activation, Reversal & Charge Back reports
+                          </li>
+
+                          <li>
+                            Adding IFSC codes, QR posting, CDM Card mapping
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-3">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Cash-In & Support Management
+                        </h6>
+
+                        <ul>
+                          <li>
+                            Handling pending and rejected cash-in requests
+                          </li>
+
+                          <li>
+                            Axis CDM reports
+                          </li>
+
+                          <li>
+                            Generating and tracking complaint Token IDs, assigning queries to agents
+                          </li>
+                        </ul>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!-- Section 2 -->
+                  <div *ngIf="selectedSectionId === 2">
+                    <h4>Section 2: Various Deposit Schemes</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.
+                    </p>
+                  </div>
+
+                  <!-- Section 3 -->
+                  <div *ngIf="selectedSectionId === 3">
+                    <h4>Section 3: Deposit and Other Services</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.
+                    </p>
+                  </div>
+
+                  <!-- Section 4 -->
+                  <div *ngIf="selectedSectionId === 4">
+                    <h4>Section 4: Customer Benefits</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.
+                    </p>
+                  </div>
+
+                  <!-- Section 5 -->
+                  <div *ngIf="selectedSectionId === 5">
+                    <h4>Section 5: Special Schemes</h4>
+                    <p>A major turning point came in 1955, with the establishment of the
+                      State Bank of India, formed by converting the Imperial Bank of India
+                      into a government-owned institution. This was followed by the
+                      nationalization of major commercial banks, first in 1969 and later
+                      in 1980.
+                    </p>
+                  </div>
+                </ng-container>
+
+                <!-- ================= CHAPTER 3 ================= -->
+                <ng-container *ngSwitchCase="3">
+                  <h5 class="mb-3">
+                      📝 Description:
+                    </h5>
+
+                    <p>
+                      This Help Desk Training Module is a complete guide for support agents working
+                      on the Swift Backend Portal, covering transaction monitoring, query resolution,
+                      cash-in management, and essential helpdesk concepts for Merchants and Distributors.
+                    </p>
+
+                    <h6 class="fw-bold mt-4 mb-3">
+                      What's covered in this video:
+                    </h6>
+
+                    <div class="training-points">
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 AEPS – Aadhaar Enabled Payment System
+                        </h6>
+
+                        <ul>
+                          <li>
+                           How AEPS works using Aadhaar number and biometric authentication
+                          </li>
+
+                          <li>
+                            Full transaction flow: Customer → UIDAI → NPCI → Bank
+                          </li>
+
+                          <li>
+                            Supported services: Cash Withdrawal, Balance Enquiry, Mini Statement & Aadhaar Pay</li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 M-ATM – Micro ATM
+                        </h6>
+
+                        <ul>
+                          <li>
+                            What is a Micro ATM and how agents use it for debit card transactions
+                          </li>
+
+                          <li>
+                            Step-by-step M-ATM transaction process: Card swipe → PIN → Bank authorization → Cash
+                          </li>                        
+                        </ul>
+                      </div>
+
+                      <div class="mb-4">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 M-POS – Mobile Point of Sale
+                        </h6>
+
+                        <ul>
+                          <li>
+                            How merchants accept Debit & Credit card payments via M-POS
+                          </li>
+
+                          <li>
+                            Transaction flow: Bill entry → Card tap/swipe → Acquiring bank → Issuer approval
+                          </li>                        
+                        </ul>
+                      </div>
+
+                      <div class="mb-3">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Key Differences – AEPS vs M-ATM vs M-POS
+                        </h6>
+
+                        <ul>
+                          <li>
+                            Authentication methods, device types, cash handling, and target users compared
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-3">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Common Issues & Resolutions
+                        </h6>
+                        <ul>
+                          <li>
+                            Fingerprint failure, pending transactions, device errors, low success ratio and fixes
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="mb-3">
+                        <h6 class="fw-bold mt-4 mb-3">
+                          🔹 Common Issues & Resolutions
+                        </h6>
+
+                        <ul>
+                          <li>
+                            RBI & NPCI guidelines, Aadhaar data protection, fraud prevention
+                          </li>
+
+                          <li>
+                            Operational tips for Retailers/Agents and Support Teams
+                          </li>                      
+                        </ul>
+                      </div>
+                    </div>
+
+                </ng-container>
+
+                <!-- ================= CHAPTER 4 ================= -->
+                <ng-container *ngSwitchCase="4">
+                  <h4>Back Dated Cash-In Process Training | Step-by-Step Guide for Maker & Checker – Swift
+                    Money Portal</h4>
+                  <h5 class="mb-3">
+                    📝 Description:
+                  </h5>
+
+                  <p>
+                    This training module walks you through the complete Back Dated Cash-In Process
+                    on the Swift Money Portal, covering the step-by-step workflow for both the
+                    Maker and Checker roles to accurately process and approve back-dated cash-in requests.
+                  </p>
+
+                  <h6 class="fw-bold mt-4 mb-3">
+                    What's covered in this video:
+                  </h6>
+
+                  <div class="training-points">
+
+                    <div class="mb-4">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 What is Back Dated Cash-In?
+                      </h6>
+
+                      <ul>
+                        <li>
+                          Transactions where the difference between Bank Date and Deposit Date
+                          exceeds 7 days
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="mb-4">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 Maker & Checker Hierarchy
+                      </h6>
+
+                      <ul>
+                        <li>
+                          Maker: Verifies and crosschecks the amount in Swift Money Portal
+                          against the deposit slip
+                        </li>
+
+                        <li>
+                          Checker: Double-checks amount, narration, and deposit slip
+                          before giving final approval
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="mb-4">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 Step-by-Step Process
+                      </h6>
+
+                      <ul>
+                        <li>
+                          How Distributor/Merchant raises a Cash-In request via portal
+                        </li>
+
+                        <li>
+                          Logging into the Swift Money Portal
+                          (Cash-In Maker Approval page)
+                        </li>
+
+                        <li>
+                          Entering amount, narration, and bank details as per request
+                        </li>
+
+                        <li>
+                          Verifying deposit slip — Amount, Narration,
+                          Date & Bank Stamp
+                        </li>
+
+                        <li>
+                          Selecting deposit mode, payment mode,
+                          and applying charges based on number of days
+                        </li>
+
+                        <li>
+                          Cross-verifying narration details before approving or disapproving
+                        </li>
+
+                        <li>
+                          Checker review: Final verification and approval
+                          of all Maker-filled details
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="mb-3">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 Key Reminders
+                      </h6>
+
+                      <ul>
+                        <li>
+                          Balance after transaction must always be zero
+                        </li>
+
+                        <li>
+                          Ensure all details match before approval to avoid errors
+                        </li>
+
+                        <li>
+                          Always verify deposit information at every step
+                        </li>
+                      </ul>
+                    </div>
+
+                  </div>
+                </ng-container>
+
+                <!-- ================= CHAPTER 5 ================= -->
+                <ng-container *ngSwitchCase="5">
+                  <h4>Cash-In Process Training Module | Login, Maker & Checker SOP – Complete Step-by-Step
+                    Guide</h4>
+                  <h5 class="mb-3">
+                    📝 Description:
+                  </h5>
+
+                  <p>
+                    This Cash-In Process Training Module covers the complete Standard Operating
+                    Procedure (SOP) for the Cash-In Department, including the Login Process,
+                    Maker Approval Process, and Checker Verification Process for
+                    Distributor/Merchant cash-in transactions on the Swift Money Portal.
+                  </p>
+
+                  <h6 class="fw-bold mt-4 mb-3">
+                    What's covered in this video:
+                  </h6>
+
+                  <div class="training-points">
+
+                    <div class="mb-4">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 Login Process
+                      </h6>
+
+                      <ul>
+                        <li>
+                          Accessing the bank's website and logging in with credentials
+                        </li>
+
+                        <li>
+                          OTP-based authentication for secure access
+                        </li>
+
+                        <li>
+                          Downloading bank statements in CSV/XLS format
+                        </li>
+
+                        <li>
+                          Updating the Google Sheet by matching transactions
+                        </li>
+
+                        <li>
+                          Sharing the bank statement in the Cash-In group
+                          for the Operations team
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="mb-4">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 Maker Process
+                      </h6>
+
+                      <ul>
+                        <li>
+                          Reviewing Cash-In requests raised on the portal
+                        </li>
+
+                        <li>
+                          Red Zone check — if distributor score is ≥30,
+                          RM/State Head/ASM approval required
+                        </li>
+
+                        <li>
+                          Matching distributor's narration with bank narration
+                          from Google Sheet
+                        </li>
+
+                        <li>
+                          Copying and pasting Bank Narration, Amount,
+                          Request ID, and Balance after Transaction into the portal
+                        </li>
+
+                        <li>
+                          Verifying the deposit slip attached by the distributor
+                        </li>
+
+                        <li>
+                          Selecting transaction mode and approving the request
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="mb-4">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 Checker Process
+                      </h6>
+
+                      <ul>
+                        <li>
+                          Cross-verifying all Maker-filled details column by column
+                          against Google Sheet
+                        </li>
+
+                        <li>
+                          Verifying: Request ID, Amount, Distributor Name,
+                          Bank Stamp & Date, Approved Date
+                        </li>
+
+                        <li>
+                          Slip verification — Amount, Account Details,
+                          Deposited Date & Bank Stamp
+                        </li>
+
+                        <li>
+                          Selecting correct payment mode:
+                          Counter Bank, Online (RTGS), CDM,
+                          Check Amount, or Stuck Amount
+                        </li>
+
+                        <li>
+                          Final approval on the portal
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="mb-3">
+                      <h6 class="fw-bold mt-4 mb-3">
+                        🔹 Key Compliance & Security Measures
+                      </h6>
+
+                      <ul>
+                        <li>
+                          Preventing fraud and unauthorized access
+                        </li>
+
+                        <li>
+                          Maintaining accurate records for audit and compliance
+                        </li>
+
+                        <li>
+                          Tracking KPIs: Transaction Accuracy Rate &
+                          Average Cash-In Approved Time
+                        </li>
+                      </ul>
+                    </div>
+
+                  </div>
+                </ng-container>
+
+                <!-- ================= CHAPTER 6 ================= -->
+                <ng-container *ngSwitchCase="6">
+                  <h4>Chapter 6: Business Correspondent and Business Facilitator (BC/BF) Model – A Vehicle for Financial
+                    Inclusion</h4>
+                  <p>
+                    The Hon’ble Finance Minister in the Union Budget 2005-06, suggested that the Reserve Bank of India
+                    (RBI)
+                    may examine the issue of allowing banks to adopt the ‘agency model’, by using the infrastructure of
+                    civil society organisations, rural kiosks and village knowledge centres, to provide credit support
+                    to
+                    rural and farm sectors. Following this, RBI constituted an Internal Group to examine issues relating
+                    to
+                    Rural Credit and Microfinance with Shri H. R. Khan, then Chief General Manager and Principal,
+                    College of
+                    Agricultural Banking (CAB), RBI, Pune as the Chairman to deepen and widen the financial services
+                    provided by banks particularly to the under-serviced areas and the rural poor. The Group suggested
+                    two
+                    models, viz., the Business Facilitator Model and the Business Correspondent Model for providing
+                    non-financial support services and financial services as ‘pass through’ agents respectively by
+                    leveraging MFIs/NGOs, Civil Society Organisations and other external entities. The Group also made
+                    recommendations relating to promotion, development and rating of MFIs and other outreach entities
+                    and
+                    mechanisms including widespread use of Information and Communication Technology (ICT) for expansion
+                    of
+                    banking outreach in a convenient, secured and cost effective manner.
+                  </p>
+                </ng-container>
+
+                <!-- ================= CHAPTER 7 ================= -->
+                <ng-container *ngSwitchCase="7">
+                  <h4>Chapter 7: Risk Management in the BC/BF Model</h4>
+                  <p>
+                    Risk is an integral part of financial services. In simple terms, the risk is the possibility of an
+                    adverse event happening, which can result in loss of income for the financial institutions. Managing
+                    a
+                    risk is a complex task, for any financial organization. It is important for the BCA and the banks,
+                    to
+                    have a proactive risk management system, which will constantly review the risk scenario and to take
+                    preventive measures, to manage those risks. For a bank, it is impossible to eliminate all risks;
+                    however, risk management aims to constantly assess the risks and keep them under acceptable levels.
+                  </p>
+                </ng-container>
+
+                <!-- ================= CHAPTER 8 ================= -->
+                <ng-container *ngSwitchCase="8">
+                  <h4>Chapter 8: PMJDY, PMJJBY, PMSBY and APY</h4>
+                  <p>
+                    In order to ensure financial inclusion, various initiatives were taken by Reserve Bank of India and
+                    Government of India. These initiatives include nationalization of major commercial banks, expansion
+                    of
+                    banks' branch network, establishment and expansion of co-operative and RRBs, introduction of
+                    priority
+                    sector lending, Lead Bank Scheme, formation of SHGs and adoption of state specific approach for
+                    implementation of government sponsored programs.
+                  </p>
+                  <p>
+                    An effort to include financially excluded segments of the society into formal financial system with
+                    branchless banking, through agents called Business Correspondents, was started by RBI in the year
+                    2006.
+                    In the year 2011, the Government of India gave a serious push to the program by undertaking the
+                    "Swabhimaan" campaign (a financial security program to ensure banking facilities in habitation with
+                    a
+                    population in excess of 2000) to cover over 74,000 villages, with banking facilities.
+                  </p>
+                </ng-container>
+
+                <!-- ================= CHAPTER 9 ================= -->
+                <ng-container *ngSwitchCase="9">
+                  <h4>Chapter 9: Basic Technical Skills (Handling Micro ATMs, Biometric & Other Devices, Basic
+                    Connectivity
+                    Issues)</h4>
+                  <p>
+                    The BC should have adequate knowledge of technology used in banking and acquire necessary skills to
+                    handle the Micro ATMs and other devices used on a day-to-day basis. While handling technology, the
+                    BCs
+                    encounter problems relating to application of technology as also issues concerning connectivity. BCs
+                    should be prepared to handle such unforeseen situations, by understanding the aspects of technology
+                    used
+                    for operating the devices and the common problems/glitches likely to be encountered while handling
+                    these
+                    devices.
+                  </p>
+                </ng-container>
+
+                <!-- ================= CHAPTER 10 ================= -->
+                <ng-container *ngSwitchCase="10">
+                  <h4>Chapter 10: Digital Banking Products</h4>
+                  <p>
+                    Digital Banking products are playing their key role in Financial Inclusion. With over 49.08 crore
+                    holders already opened under the PMJDY (as at 24th May, 2023), holders of these accounts will be
+                    looking
+                    for the support of digital banking products, for carrying out their routine transactions. Digital
+                    Banking is a new concept, in the area of electronic banking, of using new innovative technologies
+                    and
+                    banking tools. It aims to leverage the strengths of digital (i.e., computer based) technologies, to
+                    bind
+                    and put together the standard online/mobile/electronic banking services, to enrich and enhance the
+                    value
+                    of the banking service rendered and user experience. In common usage, the tech-based banking
+                    services,
+                    deliveries are loosely mentioned as digital banking. For the purpose of discussions in this chapter,
+                    we
+                    shall refer to the alternate electronic channels as ‘digital banking’, in its limited sense,
+                    wherever
+                    mentioned. Alternate Delivery Channels include ATMs, Cards, Point of Sale (POS) terminals, Internet
+                    and
+                    Mobile Banking, advanced electronic payment systems like RTGS, NEFT etc.
+                  </p>
+                </ng-container>
+
+                <!-- ================= CHAPTER 11 ================= -->
+                <ng-container *ngSwitchCase="11">
+                  <h4>Chapter 11: Communication and Financial Counselling</h4>
+                  <p>
+                    Financial Literacy is the ability or understanding to make informed judgments about money or
+                    financial
+                    services that are suited to one’s needs. Unwillingness on the part of individuals to save, is
+                    possibly
+                    the most adverse impact of lack of financial literacy. According to the Income and Savings Survey
+                    carried out, of the 320 million paid work-force, close to 60 percent, do not set aside, any money to
+                    save in financial instruments, including gold and property. Financial education of these excluded
+                    people, therefore, assumes importance to spread financial literacy, amongst them.
+                  </p>
+
+                  <p>
+                    This Unit focuses on the various types of structured communication in counselling and on the
+                    essential
+                    components of effective communication and counselling. Adoption of also likely that some customers
+                    having ‘no-frill accounts with overdrafts’ facility, may graduate towards borrowings of other types.
+                  </p>
+                </ng-container>
+
+                <!-- ================= CHAPTER 12 ================= -->
+                <ng-container *ngSwitchCase="12">
+                  <h4>Chapter 12: HOW TO DEAL WITH DIFFERENT TYPES OF CUSTOMERS?</h4>
+                  <p>
+                    In furthering financial inclusion, customer service to the 'financially excluded' is more vital and
+                    arduous than to the 'financially included'. Banks will have to depend, to a very great extent, on
+                    the
+                    local people, who understand the rural economy, rural psychology, rural dialect, and the rural
+                    people.
+                    The Business Correspondent is an intermediary or a bridge between the bank and the financially
+                    excluded
+                    people. He/She is the face of the bank in the areas where there is no branch. He/She has to directly
+                    assist the people in various banking and finance-related matters. It is expected that he/she has to
+                    perform the role of a friend, philosopher, and guide to the people residing in the area, with
+                    reference
+                    to financial inclusion. In his role, he/she has to communicate with the bankers as well as with the
+                    targeted people in the area. Hence, the success of a BCA depends on the way in which he/she is able
+                    to
+                    communicate with these people.
+                  </p>
+                </ng-container>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 style-right">
+          <div class="border-container">
+            <!-- Tabs -->
+            <ul class="" role="tablist">
+              <li class="" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#overview" type="button"
+                  (click)="playOverview()">
+                  Overview
+                </button>
+              </li>
+
+              <!-- <li class="" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#videos" type="button"disabled>
+                  Video List
+                </button>
+              </li> -->
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+              <!-- Overview -->
+              <div class="tab-pane fade show active" id="overview">
+                <div class=" baarset gap-2">
+                  <div class="fw-bold text-primary" *ngIf="activeSection === 0">
+                    <img src="images/dott.gif" class="img-fluid">
+                  </div>
+                  <div>
+                    <div class="fw-medium">
+                      <h6 class="fw-semibold chap-1">
+                        {{ currentOverviewTitle }}
+                      </h6>
+                      <h6 class="fw-semibold">
+                        {{ currentChapterTopic }}
+                      </h6>
+                    </div>
+                    <div class="time">
+                      {{ overviewDuration }} Minutes
+                    </div>
+                  </div>
+                </div>
+                <hr />
+                <!-- <h6 class="fw-semibold">
+                  Chapter {{ chapterId }}: Topic - {{ currentChapterTopic }}
+                </h6> -->
+
+                <p class="small">
+                  {{currentOverviewDesc}}
+                </p>
+              </div>
+
+              <!-- Chapter Videos -->
+              <div class="tab-pane fade" id="videos">
+                <!-- List -->
+                <div class="list">
+                  <div class="item" *ngFor="let section of chapterSections[chapterId]"
+                    [ngClass]="{'active': activeSection === section.id,'disabled-section': !isRegistered || !hasVideo(section)}"
+                    (click)="isRegistered && hasVideo(section) ? onSectionSelect(section.id) : null"
+                    [title]="!isRegistered ? 'Register to access this section' : ''">
+                    <div class="fw-bold text-primary" *ngIf="activeSection === section.id">
+                      <img src="images/dott.gif" class="img-fluid">
+                    </div>
+
+                    <div class="left">
+                      <span class="video-icon" *ngIf="activeSection !== section.id">
+                        <img src="images/iconvideo.png" class="img-fluid">
+                      </span>
+
+                      <div>
+                        <div class="title">{{ section.title }}</div>
+                        <div class="time" *ngIf="hasVideo(section)">
+                          {{ section.duration || 'Loading...' }} Minutes
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-check custom-check">
+                      <input class="form-check-input" type="checkbox" [checked]="completedSections.includes(section.id)"
+                        disabled />
+                      <label class="form-check-label"></label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- ✅ Chat box -->
+            <div class="chat-box" *ngIf="isBoxVisible">
+              <div class="chat-header">
+                <span class="span">
+                  <img src="images/chat-boot.png" class="img-fluid" />
+                  <h2>
+                    Ask Me<br />
+                    <p class="color-green">Online</p>
+                  </h2>
+                </span>
+                <button class="closee" (click)="toggleBox()">
+                  <img src="images/closee.png" class="img-fluid" />
+                </button>
+              </div>
+              <hr class="hr-border" />
+              <div class="only-chats">
+                <div *ngFor="let msg of messages" class="chat-row" [ngClass]="msg.sender">
+
+                  <!-- USER MESSAGE -->
+                  <div *ngIf="msg.sender === 'user'" class="user-bubble">
+                    {{ msg.text }}
+                  </div>
+
+                  <!-- BOT MESSAGE -->
+                  <div *ngIf="msg.sender === 'bot'" class="bot-wrapper">
+
+                    <!-- AI Avatar (hide ONLY for the speaking message) -->
+                    <img *ngIf="!msg.isSpeaking" src="images/chat-boot.png" class="bot-avatar"
+                      [class.large]="msg.isLargeAvatar" />
+                    <!-- Thinking GIF -->
+                    <img *ngIf="msg.isThinking" src="images/dott.gif" class="thinking-gif" />
+
+                    <!-- Bot Text -->
+                    <div *ngIf="!msg.isThinking" class="bot-bubble">
+                      {{ msg.text }}
+                    </div>
+
+                  </div>
+                </div>
+                <!-- AI SPEAKING GIF (RIGHT SIDE) -->
+                <div class="ai-speaking-wrapper" *ngIf="currentAudio">
+                  <div class="ai-speaking" *ngIf="isBotSpeaking">
+                    <img src="images/menspeak.gif" class="ai-speaking-gif" />
+                  </div>
+
+                  <!-- Play / Pause BELOW gif -->
+                  <button *ngIf="!isBotAudioPaused" class="audio-btn audio-below-gif" (click)="pauseBotAudio()">
+                    🔊
+                  </button>
+
+                  <button *ngIf="isBotAudioPaused" class="audio-btn audio-below-gif" (click)="resumeBotAudio()">
+                    🔇
+                  </button>
+                </div>
+
+                <div *ngIf="loading" class="loading-text">AI is Answering...</div>
+              </div>
+              <div class="chat-body">
+                <div class="chat-text">
+                  <input #chatInput type="text" class="form-control input-query" placeholder="Write your Query..."
+                    [(ngModel)]="userInput" (keyup.enter)="sendMessage()" />
+                  <button class="send-btnnn mic-btn" (mousedown)="startRecording()" (mouseup)="stopRecording()"
+                    (touchstart)="startRecording()" (touchend)="stopRecording()">
+                    <img src="images/voice.png" class="img-fluid voice-mrgn" [style.opacity]="isRecording ? '1' : '0.4'"
+                      title="Hold to speak" />
+                  </button>
+                  <button class="send-btnnn" (click)="sendMessage()">
+                    <img src="images/send.png" class="img-fluid" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

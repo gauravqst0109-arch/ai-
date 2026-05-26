@@ -1,0 +1,110 @@
+/*----------Login-css-start--------------------*/
+.login-bg {
+    background: #3E36B0;
+    height: 100vh;
+
+    .login-logo {
+        padding: 30px 0px 30px 30px;
+        width: 190px;
+
+        a img {
+            display: inline-block;
+        }
+    }
+
+    .loging-box {
+        background-color: #fff;
+        padding: 20px 40px;
+        border-radius: 15px;
+        width: 30%;
+        margin: 0 auto;
+        text-align: center;
+        position: fixed;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        left: 50%;
+
+        .ipem-logo {
+            background: #28298E;
+            width: 60px;
+            border-radius: 50%;
+            height: 60px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 30px;            
+            margin: 20px 0px 30px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 80px;
+
+            .login-input {
+                color: #000;
+                border: 1px solid #E6E6E6;
+                padding: 12px 20px;
+                font-size: 16px;
+                border-radius: 10px;
+                font-weight: 500;
+
+                :focus {
+                    color: #000;
+                    border-color: #3f37ad;
+                }
+
+                ::placeholder {
+                    color: #000;
+                }
+            }
+
+            span {
+                display: block;
+                text-align: right;
+                margin: 5px 0px 0px;
+                font-weight: 500;
+            }
+        }
+
+        .login-button-send {
+            background-color: #3E36B0;
+            width: 100%;
+            border: 0;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            padding: 13px 0px;
+            margin: 20px 0px 20px;
+            display: block;
+            transition: all 0.5s ease-in-out;
+            cursor: pointer;
+
+            &:hover {
+                background-color: #2b2488;
+            }
+        }
+
+        .terms-box {
+            p {
+                font-size: 16px;
+                text-align: center;
+                font-weight: 500;
+                margin-bottom: 15px;
+
+                strong {
+                    color: #3E36B0;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}
+
+/*----------Login-css-end----------------------*/

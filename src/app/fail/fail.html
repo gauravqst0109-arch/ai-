@@ -1,0 +1,75 @@
+<div class="main">
+  <header class="header-top">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-8 col-md-8 col-sm-12">
+          <div class="school">
+            <div class="header-logo">
+              <a><img src="images/logo.png" class="img-fluid"></a>
+            </div>
+            <div class="header-text">
+              <h1>IIBF BC Training - Chapter 1</h1>
+              <span class="date-times">{{ currentDateTime | date: 'MMMM d, y | h:mm:ss a' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4 col-sm-12">
+          <div class="profile">
+            <div class="profile-menu">
+              <a class="profile-box">
+                <h2>
+                  <b><img src="images/pic.png" class="img-fluid"></b>
+                  {{ username }}
+                </h2>
+              </a>
+              <div class="openmenu">
+                <!-- <span>
+                  <h2><b><img src="images/setting.png" class="img-fluid"></b>Setting</h2>
+                </span> -->
+                <span>
+                  <h2 (click)="router.navigate(['/'])"><b><img src="images/logout.png" class="img-fluid"></b>Log Out
+                  </h2>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+  <section class="padd40">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="assignment-header">
+            <button class="btn-arrow" (click)="goToBack()">
+              <a>
+                <i class="bi bi-arrow-left"></i>
+              </a>
+            </button>
+            <h2>Topic: Understanding the Structure of Indian Banking</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="successful-box">
+            <div class="successful-icon">
+              <img src="images/failed.png" class="img-fluid" alt="Success" />
+              <h4>Don’t worry, you’ll nail it next time!</h4>
+            </div>
+
+            <div class="successful-text">
+              <h2>Your Score</h2>
+              <h3>{{ score }}/{{ total }}</h3>
+              <button (click)="goToNext()">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

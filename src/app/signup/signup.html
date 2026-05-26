@@ -1,0 +1,79 @@
+<section class="login-bg">
+  <img src="images/one.jpg" class="img-back img-fluid">
+
+  <div class="login-logo">
+    <a href="#"><img src="images/logo2.png" class="img-fluid"></a>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="ipem-logo">
+      <a href="#"><img src="images/ai-campuz-blue.png" class="img-fluid"></a>
+    </div>
+
+    <h1>Welcome to <span>AiCampuz</span></h1>
+    <p class="subtitle">Lets Create your Account</p>
+
+    <!-- ✅ FORM ADDED (NO UI CHANGE) -->
+    <div class="row">
+      <form #signupForm="ngForm" novalidate>
+
+        <!-- MOBILE -->
+        <!-- <div class="input-box">
+          <div class="country">
+            <img src="images/indiaflags.png" class="img-fluid">
+            <select class="value-select" disabled>
+              <option>+91</option>
+            </select>
+          </div>
+
+          <input type="text" class="form-control value-box2" placeholder="Enter Mobile Number"
+            [(ngModel)]="mobileNumber" name="mobileNumber" #mobileRef="ngModel" maxlength="10" required
+            pattern="^[6-9][0-9]{9}$" (keypress)="allowOnlyNumbers($event)">
+        </div> -->
+        <div class="col-lg-12">
+          <div class="form-group setflex">
+            <div class="input-box">
+              <div class="country">
+                <img src="images/indiaflags.png" class="img-fluid">
+                <select class="value-select" disabled>
+                  <option>+91</option>
+                </select>
+              </div>
+              <input type="text" class="form-control value-box value-box3" placeholder="Enter Mobile Number"
+                [(ngModel)]="mobileNumber" name="mobileNumber" #mobileRef="ngModel" maxlength="10" required
+                pattern="^[0-9]{10}$" (keypress)="allowOnlyNumbers($event)" />
+
+            </div>
+            <small class="error" *ngIf="mobileRef.invalid && mobileRef.touched">
+              Enter valid 10 digit mobile number
+            </small>
+          </div>
+
+        </div>
+        <div class="col-lg-12">
+          <button class="otp-btn" type="button" [disabled]="isSendingOtp"
+            (click)="signupForm.control.markAllAsTouched(); signupotp()">
+            {{ isSendingOtp ? 'Sending OTP...' : 'Get OTP' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <p class="terms">
+      By logging in, you agree to our
+      <a href="#">Terms of Use</a> &
+      <a href="#">Privacy Policy</a>
+    </p>
+
+    <p class="signup">
+      Already have an account? <a href="#">Log in</a>
+    </p>
+  </div>
+
+  <div class="Know-more">
+    <a>Know more about Us</a>
+    <a>Eligibility Criteria</a>
+    <a>Contact Us</a>
+  </div>
+</section>

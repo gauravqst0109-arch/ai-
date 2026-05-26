@@ -1,0 +1,94 @@
+/*----------Login-css-start--------------------*/
+
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+    border: 1px solid red !important;
+}
+
+.error-text {
+    color: red;
+    font-size: 12px;
+    margin-bottom: 10px;
+    display: block;
+    text-align: left;
+}
+
+/*----------Login-css-end----------------------*/
+.login-wrapper {
+    background-color: #3E36B0;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+    color: #fff;
+    position: absolute;
+    top: 40%;
+    right: 0%;
+    transform: translate(-50%, -30%);
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 60px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.value-box {
+    appearance: revert-layer;
+    padding: 14px;
+    cursor: pointer;
+    border-radius: 10px;
+    color: #000;
+    border: 1px solid #8AC0FF;
+}
+
+.ng-invalid.ng-touched {
+    border: 1px solid red !important;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+
+@media (max-width: 1399px) {   
+    
+    .login-wrapper {
+        max-width: 500px;
+        padding: 30px;
+        top: 35%;
+        right: 0%;
+        transform: translate(-20%, -30%);
+    }
+
+    .ipem-logo {
+        width: 80px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .input-box {
+        padding: 10px;
+        margin-bottom: 30px;
+    }
+
+    .terms,
+    .signup {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+}

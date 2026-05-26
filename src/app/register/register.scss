@@ -1,0 +1,466 @@
+.register-bg {
+    background: #3E36B0;
+    background-image: url(/images/one.jpg);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    padding: 90px 0px 38px;
+}
+
+.register-box {
+    background-color: #fff;
+    padding: 35px;
+    text-align: center;
+    border-radius: 15px;
+    color: #fff;
+    width: 90%;
+    margin: 0 auto;
+    overflow-y: scroll;
+    height: 780px;
+}
+
+.campuz-head {
+    width: 465px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.overlay-blue {
+    background: #28288b;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 250px;
+    opacity: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.campuz-box h1 {
+    color: #000;
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.campuz-box h2 {
+    color: #3DBC68;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.note h2 {
+    color: #000;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.note {
+    margin-top: 15px;
+}
+
+.note ul {
+    text-align: left;
+    margin-left: 20px;
+}
+
+.note ul li {
+    margin-bottom: 6px;
+    font-size: 16px;
+    color: #000;
+    list-style: disc;
+    font-weight: 500;
+}
+
+.form-one h3 {
+    text-align: left;
+    margin-bottom: 30px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+    margin-top: 10px;
+}
+
+.Know-mores {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    color: #fff;
+    font-weight: 500;
+    padding-top: 30px;
+}
+.mrtop-50{
+    width: 100%;
+    margin-top: 65px;
+}
+
+// .Know-more {
+//     display: flex;
+//     justify-content: center;
+//     gap: 2rem;
+//     color: #fff;
+//     font-weight: 500;
+//     position: absolute;
+//     bottom: 0px;
+//     transform: translateX(-50%);
+//     left: 50%;
+// }
+
+// .value-box {
+//     appearance: revert-layer;
+//     padding: 14px;
+//     cursor: pointer;
+//     border-radius: 10px;
+//     color: #000;
+//     border: 1px solid #8AC0FF;
+// }
+// .login-input {
+//     color: #000;
+//     border: 1px solid #E6E6E6;
+//     padding: 12px 20px;
+//     font-size: 16px;
+//     border-radius: 10px;
+//     font-weight: 500;
+// }
+
+// .form-group {
+//     margin-bottom: 20px;
+//     position: relative;
+
+//     .login-input {
+//         appearance: revert-layer;
+//         color: #000;
+//         border: 1px solid #E6E6E6;
+//         padding: 12px 20px;
+//         font-size: 16px;
+//         border-radius: 10px;
+//         font-weight: 500;
+//     }
+
+//     .floating-label {
+//         color: #000;
+//         font-size: 16px;
+//         position: absolute;
+//         pointer-events: none;
+//         display: block;
+//         left: 15px;
+//         top: 50%;
+//         transform: translateY(-50%);
+//         background: #fff;
+//         transition: 0.2s ease all;
+//         -moz-transition: 0.2s ease all;
+//         -webkit-transition: 0.2s ease all;
+//     }
+
+//     input:hover,
+//     input:focus {
+//         border: 1px solid #000;
+//     }
+
+//     input:valid+label,
+//     input:focus+label {
+//         top: 0px;
+//         color: #000;
+//         background: #e8f0fd;
+
+//     }
+
+//     select:valid+label,
+//     select:focus+label {
+//         top: 0px;
+//         color: #000;
+//         background: #e8f0fd;
+//     }
+// }
+
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.value-box {
+    color: #000;
+    border: 1px solid #8AC0FF;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+select.login-input {
+    color: #000;
+    border: 1px solid #8AC0FF;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    appearance: auto;
+}
+
+/* Label default position */
+.floating-label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    color: #999;
+    font-size: 14px;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+    background: #fff;
+    padding: 0 5px;
+}
+
+/* When input is focused or has value */
+.value-box:focus+.floating-label,
+.value-box:not(:placeholder-shown)+.floating-label {
+    top: 0px;
+    color: #000;
+    background: #e8f0fd;
+}
+
+select:valid+label,
+select:focus+label {
+    top: 0px;
+    color: #000;
+    background: #e8f0fd;
+}
+
+/* Focus border */
+.value-box:focus {
+    border-color: #8AC0FF;
+}
+
+
+.bodrY {
+    border-top: 2px solid #3E36B01A;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+.login-button-send {
+    background-color: #3E36B0;
+    width: 100%;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 10px;
+    padding: 14px 0px;
+    transition: all 0.5s ease-in-out;
+    border: 1px solid transparent;
+
+    &:hover {
+        background-color: #2b2488;
+    }
+}
+
+.register-button-submit {
+    background-color: #3E36B0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 10px;
+    padding: 14px 150px;
+    transition: all 0.5s ease-in-out;
+    border: 1px solid transparent;
+
+    &:hover {
+        background-color: #2b2488;
+    }
+}
+
+.mr3 {
+    margin-right: 10px;
+}
+
+span.error-text {
+    color: #ff0000;
+}
+
+@media (max-width: 1199px) {
+    .note ul li {
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+
+    .campuz-head {
+        width: auto;
+        height: 100%;
+    }
+
+    .overlay-blue {
+        height: 100%;
+    }
+}
+
+@media (max-width: 992px) {
+    .campuz-box h1 {
+        font-size: 20px;
+    }
+
+    .campuz-box h2 {
+        font-size: 19px;
+    }
+
+    .overlay-blue {
+        img {
+            width: 60%;
+        }
+    }
+
+    .form-one h3 {
+        margin-bottom: 15px;
+        font-size: 20px;
+        margin-top: 10px;
+    }
+}
+
+
+@media (max-width: 767px) {
+    .login-logo {
+        padding: 15px 0px 30px 30px;
+        width: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .register-button-submit {
+        font-size: 14px;
+        padding: 14px 20px;
+        width: 100%;
+    }
+
+    .bodrY {
+        padding: 10px 0 0px;
+        margin-top: 0px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .campuz-box {
+        margin-top: 15px;
+    }
+
+    .Know-more {
+        bottom: -110px;
+        width: 100%;
+    }
+
+    .register-bg {
+        padding: 86px 0px 10px;
+    }
+
+    .Know-mores{
+        padding-top: 10px;
+        display: none;
+    }
+
+    .campuz-box h1 {
+        font-size: 16px;
+    }
+
+    .campuz-box h2 {
+        font-size: 16px;
+    }
+
+    .note {
+        margin-top: 10px;
+    }
+
+    .note h2 {
+        margin-bottom: 10px;
+    }
+
+    .register-box {
+        padding: 25px;
+        width: 100%;
+
+    }
+
+    .form-one h3 {
+        margin-bottom: 10px;
+        font-size: 18px;
+        margin-top: 0px;
+    }
+
+    .value-box {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+
+    select.login-input {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+
+    .login-button-send {
+        font-size: 14px;
+        padding: 8px 0px;
+    }
+
+    .campuz-head {
+        height: 130px !important;
+    }
+
+}
+
+@media (max-width: 430px) {
+    .register-bg {
+        padding: 86px 0px 66px;
+    }
+
+    .Know-more {
+        bottom: 20px;
+    }
+}
+
+@media (max-width: 414px) {
+    .register-bg {
+        padding: 80px 0px 35px;
+    }
+
+    .Know-more {
+        bottom: 10px;
+    }
+}
+
+@media (max-width: 412px) {
+    .register-bg {
+        padding: 80px 0px 55px;
+    }
+}
+
+@media (max-width: 390px) {
+    .register-box {
+        height: 709px;
+    }
+}
+
+@media (max-width: 375px) {
+    .register-box {
+        height: 539px;
+    }
+
+}
+
+@media (max-width: 360px) {
+    .Know-more {
+        bottom: 20px;
+    }
+
+    .register-box {
+        height: 605px;
+    }
+}
